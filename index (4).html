@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 업무 비서</title>
+<meta name="claude:search" content="기술지원 신입을 위한 AI 개인 업무 비서의 시연용 웹 목업입니다. 왼쪽 사이드바에서 아침 브리핑, 문의 답변 초안, 챗봇, 외부 변화 영향 점검, 문서 갱신, 실전 연습, 퀴즈와 발표 연습, 반복 업무 발굴 8단계를 고르고, 오른쪽 아래 버튼으로 근거를 보여주는 업무 챗봇을 엽니다. 흰 업무용 SaaS 화면에 차분한 블루 포인트를 썼습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#f4f4f5,#0d0d0f);--bg:light-dark(#fff,#17171a);--ink:light-dark(#18181b,#f4f4f5);--mute:light-dark(#6b6b74,#a1a1aa);
+--line:light-dark(#e4e4e7,#2c2c31);--soft:light-dark(#f4f4f5,#222226);--acc:light-dark(#4d6f96,#9ab8dc);--btn:#4d6f96;--accs:light-dark(#eef2f7,#1e2532);
+--hot:light-dark(#c2410c,#fb8b5a);--hots:light-dark(#fff1ea,#2c1a10);--ok:light-dark(#0f7a45,#4fd18b);--oks:light-dark(#e7f5ed,#11281b);
+--warn:light-dark(#8a5300,#f2b54a);--warns:light-dark(#fff5e0,#2c220f);--dark:#18181b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{word-break:keep-all;overflow-wrap:break-word;background:var(--page);color:var(--ink);font:15px/1.6 'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.01em}
+svg{flex:none}
+button{font:inherit;font-size:14px;font-weight:500;cursor:pointer;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover:not(:disabled){background:var(--soft)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:100%}
+.pri,.pri:hover:not(:disabled){background:var(--btn);border-color:var(--btn);color:#fff}
+.pri:hover:not(:disabled){filter:brightness(1.1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 틀 */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);gap:12px;padding:12px;max-width:1600px;margin:0 auto;min-height:100vh}
+.side{position:sticky;top:12px;height:calc(100vh - 24px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 10px 10px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:9px;padding:4px 8px 12px;font-weight:700;font-size:15px}
+.brand svg{color:var(--btn)}
+.grp{font-size:11px;font-weight:600;color:var(--mute);padding:10px 10px 2px;margin-top:4px;border-top:1px solid var(--line)}
+.nav button{width:100%;justify-content:flex-start;border:0;background:none;min-height:36px;padding:0 10px;gap:10px;font-size:14px;text-align:left;color:var(--ink)}
+.nav button svg{color:var(--mute)}
+.nav button:hover{background:var(--soft)}
+.nav button[aria-current=step]{background:var(--accs);color:var(--acc);font-weight:600}
+.nav button[aria-current=step] svg{color:var(--acc)}
+.subh{width:100%;border:0;background:none;justify-content:flex-start;color:var(--ink);display:flex;align-items:center;gap:10px;min-height:34px;padding:0 10px;font-size:14px;font-weight:500;white-space:nowrap}
+.subh svg{color:var(--mute)}
+.subh .chev{margin-left:auto;transition:transform .2s}
+.subh[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.subl[hidden]{display:none}
+.nav button.sub{padding-left:38px;min-height:32px;font-size:13.5px;color:var(--mute)}
+.nav button.sub[aria-current=step]{color:var(--acc)}
+.tip{position:relative;margin:14px 2px 0;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}
+.tip b{display:block;font-size:13px;margin-bottom:2px}
+.tip span{color:var(--mute);font-size:12px;line-height:1.5;display:block;padding-right:6px}
+.tip button{position:absolute;top:6px;right:6px;min-height:28px;width:28px;padding:0;border:0;background:none;color:var(--mute)}
+.usr{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 8px 4px;font-size:13px}
+.usr i{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:600}
+.usr span{color:var(--mute);font-size:12px;display:block;line-height:1.3}
+.usr div{flex:1;line-height:1.35}
+.main{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px) clamp(18px,3vw,40px) 20px;display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px 24px;margin-bottom:20px}
+.demo{font-size:12px;font-weight:600;color:var(--warn);background:var(--warns);border-radius:6px;padding:4px 10px;white-space:nowrap}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 4px}
+.top h1{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.025em}
+.desc{color:var(--mute);margin:6px 0 0;max-width:66ch}
+.ctl{display:flex;align-items:center;gap:6px}
+.count{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin-right:6px}
+.ico{width:38px;padding:0}
+.log{border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 14px;margin-bottom:16px;font-size:13px}
+.lrow{display:flex;align-items:center;gap:10px;min-height:30px}
+.log h3{font-size:12px;font-weight:600;padding-right:12px;border-right:1px solid var(--line);white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.busy .dot{border-color:var(--acc);border-top-color:transparent;animation:spin .7s linear infinite}
+.done .dot{border-color:var(--ok);background:var(--ok);box-shadow:inset 0 0 0 2px var(--bg)}
+.lnow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnow.in{animation:fadein .3s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(5px)}}
+.lcnt{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lmore{min-height:30px;padding:0 8px;border:0;background:none;color:var(--mute);font-size:12px;white-space:nowrap}
+.lmore svg{transition:transform .2s}
+.lmore[aria-expanded=true] svg{transform:rotate(180deg)}
+.log ol{list-style:none;margin:8px 0 4px;padding:10px 0 0;border-top:1px solid var(--line);display:grid;gap:7px}
+.log ol[hidden]{display:none}
+.log li{display:flex;align-items:center;gap:6px;color:var(--mute)}
+.log li::before{content:'';width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.log li.run{color:var(--ink)}
+.log li.run::before{border-color:var(--acc);border-top-color:transparent;animation:spin .7s linear infinite}
+.log li.ok{color:var(--ink)}
+.log li.ok::before{border-color:var(--ok);background:var(--ok);box-shadow:inset 0 0 0 2px var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.foot{margin-top:auto;padding-top:28px}
+.foot div{padding-right:64px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 18px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--mute)}
+.foot b{color:var(--ink);font-weight:500;margin-right:auto}
+kbd{font:12px inherit;border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--soft)}
+
+/* 내용 */
+.res{display:grid;gap:14px}
+.res[hidden]{display:none}
+.res>*{animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.card h4{font-size:15px;font-weight:600;margin-bottom:10px}
+.card p{margin:0 0 6px}
+.card ul{margin:0;padding-left:18px}.card li{margin:3px 0}
+.ai{background:var(--accs);border-color:transparent}
+.ai>h4:first-child::before{content:'AI';font-size:10px;font-weight:700;background:var(--btn);color:#fff;border-radius:4px;padding:1px 5px;margin-right:8px;vertical-align:2px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.mail{border-left:3px solid var(--acc)}
+.meta{font-size:13px;color:var(--mute)}
+.draft{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:6px}
+.draft[contenteditable=true]{outline:2px solid var(--acc)}
+.pick{cursor:pointer}.pick:hover td{background:var(--soft)}.pick.on td{background:var(--accs)}.pick.on td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.pbs{margin-top:8px;display:grid;gap:6px}
+.pb{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 10px 10px 14px}
+.pt{flex:1;white-space:pre-wrap;outline:none;min-height:1.6em}
+.pb:focus-within{border-color:var(--acc)}
+.pt:empty::before{content:attr(data-ph);color:var(--mute)}
+.pb.off{opacity:.5}.pb.off .pt{text-decoration:line-through}
+.px{min-height:28px;font-size:12px;padding:0 8px;flex:none}
+.addp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.addp .meta{margin-right:4px}
+.addp button{min-height:30px;font-size:13px;padding:0 10px}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.src span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--bg);color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;background:var(--oks);color:var(--ok)}
+.badge.no{background:var(--soft);color:var(--mute)}
+.lv{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.hi{background:var(--hots);color:var(--hot)}.md{background:var(--warns);color:var(--warn)}.lo{background:var(--soft);color:var(--mute)}
+.mask{background:var(--ink);color:var(--ink);border-radius:4px;padding:0 4px;font-size:12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap}
+td button{min-height:32px;font-size:13px;padding:0 10px}
+.p{color:var(--ok);font-weight:600}.f{color:var(--hot);font-weight:600}.s{color:var(--mute)}
+pre{background:var(--dark);color:#e4e4e7;border-radius:8px;padding:12px 14px;font-size:13px;overflow-x:auto;margin:8px 0 0;white-space:pre;line-height:1.7}
+pre b{color:#9ab8dc;font-weight:400}
+pre .c{color:#8b8b95}
+pre .x{color:#fca5a5;text-decoration:line-through}
+pre .x+.c{color:#fca5a5}
+pre input.wide{width:15em}
+pre input{display:inline-block;width:9em;padding:2px 6px;font:13px monospace;border-radius:4px;background:#27272a;color:#fff;border-color:#3f3f46}
+.diff p{margin:4px 0;padding:8px 12px;border-radius:6px}
+.del{background:var(--hots);text-decoration:line-through}
+.add{background:var(--oks)}
+.hbar{display:grid;grid-template-columns:10em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hbar i{display:block;height:8px;border-radius:4px;background:var(--soft)}
+.hbar i b{display:block;height:100%;border-radius:4px;background:var(--mute)}
+.hbar.top i b{background:var(--acc)}
+.opt{display:grid;gap:6px;margin-top:8px}.opt button{justify-content:flex-start;text-align:left}
+.opt .r,.opt .r:hover{border-color:var(--ok);background:var(--oks)}.opt .w,.opt .w:hover{border-color:var(--hot);background:var(--hots)}
+.fb{margin-top:8px;font-size:14px}
+.fb:empty{display:none}
+.rec,.rec:hover:not(:disabled){background:var(--hot)!important;border-color:var(--hot)!important;color:#fff}
+.fbh{font-weight:600;margin:8px 0 2px}.fbh:first-child{margin-top:0}
+.fb ul{margin:0;padding-left:18px}.fb p{margin:0}
+.qz .fb{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px}
+.qn{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;color:var(--mute)}
+.qq{font-weight:600;margin:0 0 4px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.kpi div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi strong{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .acc{color:var(--acc)}
+.flow{display:grid;gap:6px;margin:0;padding:0;list-style:none;counter-reset:f}
+.flow li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--soft);font-size:14px;counter-increment:f;margin:0}
+.flow li::before{content:counter(f);width:22px;height:22px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px}
+.flow.new li{background:var(--oks)}
+.dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 14px;margin:0}
+.dl dt{color:var(--mute);font-size:14px}.dl dd{margin:0}
+.tl{display:grid;gap:6px}
+.tl div{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 12px;border-radius:8px;background:var(--soft);font-size:14px}
+.tl b{font-size:13px;color:var(--acc)}
+.chk{list-style:none;padding:0!important}
+.chk li::before{content:'';display:inline-block;width:5px;height:9px;border:solid var(--ok);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:0 12px 3px 4px}
+.lvl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.lvl span{font-size:13px;padding:3px 10px;border-radius:6px;background:var(--soft);color:var(--mute)}
+.lvl span.on{background:var(--ink);color:var(--bg)}
+.bub{max-width:88%;padding:9px 13px;border-radius:12px;margin:5px 0;white-space:pre-wrap;font-size:14px}
+.me{margin-left:auto;background:var(--btn);color:#fff}
+.you{background:var(--soft)}
+.chat{display:flex;flex-direction:column}
+.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:32px;font-size:13px;padding:0 10px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* 챗봇 */
+.fab{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:50%;padding:0;border:0;background:var(--dark);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18);z-index:20}
+.fab:hover:not(:disabled){background:#27272a}
+.fab[hidden]{display:none}
+.fab[aria-expanded=true]{background:var(--btn)}
+.chatp{position:fixed;right:24px;bottom:92px;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 120px));background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.16);display:flex;flex-direction:column;z-index:20;animation:pop .18s ease-out}
+.chatp[hidden]{display:none}
+.chatp.dock{position:static;width:100%;height:min(640px,72vh);box-shadow:none;animation:none;z-index:auto}
+.chatp.dock .ch button{display:none}
+.chatp.dock .cbody{padding:16px 24px}
+.chatp.dock .cfoot{padding:12px 20px 14px}
+.chatp.dock .bub{max-width:min(88%,720px)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.ch{display:flex;align-items:flex-start;gap:10px;padding:14px 14px 12px 16px;border-bottom:1px solid var(--line)}
+.ch div{flex:1}
+.ch h3{font-size:15px;font-weight:600}
+.ch p{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.ch button{width:32px;min-height:32px;padding:0;border:0;background:none;color:var(--mute)}
+.cprod{padding:10px 16px;border-bottom:1px solid var(--line)}
+.cprod p{margin:0 0 6px;font-size:12px;color:var(--mute)}
+.cbody{flex:1;overflow-y:auto;padding:12px 16px}
+.cbody .card{padding:14px 16px}
+.sug{display:grid;gap:6px;margin-top:8px}
+.sug[hidden]{display:none}
+.sug button{justify-content:flex-start;text-align:left;font-size:13px;min-height:34px;color:var(--acc);border-color:var(--line)}
+.cfoot{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.cfoot .row{margin-top:0}
+.cfoot .alt{border:0;background:none;color:var(--mute);font-size:12px;min-height:28px;padding:0 4px;margin-top:6px;text-decoration:underline;text-underline-offset:2px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:min(90vw,480px);z-index:30}
+.toast.on{opacity:1}
+.term{border-bottom:1px dashed var(--acc);cursor:help}
+.term:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-radius:2px}
+#gtip{position:fixed;z-index:50;max-width:300px;background:var(--dark);color:#f4f4f5;font-size:13px;line-height:1.55;padding:9px 12px;border-radius:8px;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+#gtip[hidden]{display:none}
+#gtip b{display:block;color:#fff;margin-bottom:2px}
+
+@media(max-height:820px){.tip{display:none}}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}
+ .side{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:6px;border-radius:12px}
+ .brand{padding:0 8px 0 4px;white-space:nowrap}
+ .nav{display:flex}.grp,.tip,.usr{display:none}
+ .nav button{white-space:nowrap;width:auto}
+ .main{border-radius:12px}
+}
+@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}.dl dt{margin-top:6px}.tl div{grid-template-columns:minmax(0,1fr)}.hbar{grid-template-columns:7em minmax(0,1fr) 5em}.fab{right:16px;bottom:16px}.chatp{right:16px;bottom:80px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side" aria-label="시나리오 단계">
+  <div class="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 4 5.6v6.1c0 5 3.4 8.6 8 9.8 4.6-1.2 8-4.8 8-9.8V5.6l-8-3.1Z"/></svg>AI 업무 비서</div>
+  <nav class="nav" id="steps"></nav>
+
+  <div class="usr"><i>김</i><div>김현섭<span>융합보안기술팀 · 신입</span></div></div>
+ </aside>
+
+ <main class="main">
+  <header class="top">
+   <div><h1 id="title"></h1><p class="desc" id="desc"></p></div>
+   </header>
+  <section class="log" id="log" aria-label="AI 작업 기록"><div class="lrow"><h3>AI가 한 일</h3><span class="dot"></span><span class="lnow" id="lnow"></span><span class="lcnt" id="lcnt"></span><button class="lmore" id="lmore" aria-expanded="false" aria-controls="logl">자세히 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div><ol id="logl" hidden></ol></section>
+  <section id="work" aria-live="polite"></section>
+  <footer class="foot"><div><b>AI 업무 비서</b><span>도움말</span><span>개인정보 처리 안내</span><span>AI 결과는 담당자 승인 후 반영</span><span>융합보안기술팀</span></div></footer>
+ </main>
+</div>
+
+<button class="fab" id="fab" aria-label="업무 챗봇 열기" aria-expanded="false" aria-controls="chatp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 20 12Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg></button>
+<section class="chatp" id="chatp" role="dialog" aria-label="업무 챗봇" hidden>
+ <div class="ch"><div><h3>업무 챗봇</h3><p>해결 방법 모음집과 매뉴얼에서 근거를 찾아 답해요</p></div><button id="chx" aria-label="챗봇 닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="cbody" id="cbody">
+  <div class="chat" id="chat"><div class="bub you">MPL, ASTx, TSES에 대해 무엇이든 물어보세요. 답할 때 근거 문서를 함께 보여드리고, 문서끼리 설명이 다르면 확정하지 않고 알려드릴게요.</div></div>
+  <div class="sug" id="sug"><button data-ask="MPL과 MSDK는 뭐가 달라요?">MPL과 MSDK는 뭐가 달라요?</button><button data-ask="엔진 업데이트 전에 거래하면 검사가 멈추나요?">엔진 업데이트 전에 거래하면 검사가 멈추나요?</button><button data-ask="위협 앱 remoteControl과 단말위협 remote는 같은 건가요?">위협 앱 remoteControl과 단말위협 remote는 같은 건가요?</button><button data-ask="Reason의 phishing도 lastUsedTime을 알 수 있나요?">Reason의 phishing도 lastUsedTime을 알 수 있나요?</button><button data-ask="ASTx 설치 후 브라우저에서 안내창이 안 떠요">ASTx 설치 후 브라우저에서 안내창이 안 떠요</button></div>
+  <div id="mentor"></div>
+ </div>
+ <div class="cfoot"><form class="row" id="cf"><input id="ci" aria-label="챗봇에게 질문" placeholder="궁금한 것을 물어보세요"><button class="pri">보내기</button></form><button class="alt" id="stuck">답을 봐도 잘 모르겠어요 · 담당자에게 묻기</button></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<div id="gtip" role="tooltip" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=['하루 업무 정리','근거를 보여주는 챗봇','문의 답변 초안','개인 학습','변화 대응·문서 갱신','반복 업무 발굴'];
+const acts=(id,ok='승인')=>`<div class="acts" data-g="${id}"><button class="pri" data-a="ok">${ok}</button><button data-a="edit">수정</button><button data-a="no">반려</button></div>`;
+const tbl=(h,rows)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td${String(c).replace(/<[^>]+>/g,'').length<=8?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const svg=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO=[
+ '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+ '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+ '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 20 12Z"/>',
+ '<path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17.2h.01"/>',
+ '<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8l-5-5Z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h4.5"/>',
+ '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+ '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+ '<path d="M5 20V11M10.5 20V5M16 20v-6M21 20H3"/>',
+ '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
+];
+const GROUPS=[['하루 업무',[0,1,15,2]],['변화 대응',[3,4,14]],['학습',[{sub:'실전 연습',ic:5,ids:[5,6]},{sub:'퀴즈',ic:6,ids:[7,8,9,10,11,12]}]],['개선',[13]]];
+const IC=[0,1,2,3,4,5,5,6,6,6,6,6,8,7,9,10];
+
+const CHG=[
+ ['제품 버전','MPL 16 배포: setIntroType()은 MPL 11부터 사용할 수 없음','고객사 연동 코드의 인트로 화면 설정','md','중간'],
+ ['OS','Android 새 버전: 백그라운드에서 포그라운드 서비스 시작 제한 강화','연동 앱 실행 시 MPL 자동 실행','hi','높음'],
+ ['제조사','One UI 업데이트: 오래 쓰지 않은 앱을 더 빨리 깊은 절전 상태로 전환','MPL 상시 대기, 자동 실행','md','중간'],
+ ['앱 마켓','Google Play: 설치된 앱 목록 조회 권한 사용 신고서 양식 변경','MPL과 연동 앱 심사 통과','md','중간'],
+ ['법·제도','금융 보안 지침 개정안: 단말 식별 정보 수집 최소화 권고','로그에 담기는 단말 정보 항목','lo','낮음']
+];
+const REP=[['로그 요청 메일',14,5,'쉬움'],['오탐 신고 양식 작성',4,15,'보통'],['배포 일정 회신',9,5,'쉬움'],['주간 회의 자료',1,40,'쉬움'],['고객사 버전 현황 취합',1,40,'보통'],['설치 경로 안내',7,5,'쉬움']];
+const CAND=[['로그 요청 메일 자동 작성','문의에서 단말·OS를 뽑아 맞는 로그 수집 방법을 붙인 요청 메일 초안을 만들어요.','주 70분 → 약 15분'],['오탐 신고 양식 자동 채우기','신고 메일에서 파일 해시, 진단명, 단말 정보를 뽑아 분석팀 양식을 채워요.','주 60분 → 약 15분'],['배포 일정 회신 템플릿','고객사별 현재 버전과 다음 배포 일정을 채운 회신 초안을 만들어요.','주 45분 → 약 10분']];
+const PQ=[
+ {q:'단말 모델과 OS 버전을 알려 주실 수 있을까요?',a:'대부분 Galaxy S23이고, Android 14예요.'},
+ {q:'앱을 며칠 쓰지 않았을 때만 그런가요?',a:'네, 주말 지나고 월요일 아침에 많이 들어와요. 앱을 매일 쓰는 분들은 괜찮다고 하세요.'},
+ {q:'MPL 버전은 최신으로 쓰고 계신가요?',a:'네, 지난주에 최신 버전으로 맞췄어요.'},
+ {q:'앱을 지우고 다시 설치해 보셨나요?',a:'몇 분은 다시 설치해 봤는데, 며칠 지나면 또 그렇대요.'}];
+const asked=new Set();
+const HINTS=['힌트 1. 같은 증상이 다른 단말에서도 나는지 먼저 비교해 보세요.','힌트 2. 재현 단말의 배터리 설정에서 MPL이 어떤 상태인지 확인해 보세요.','힌트 3. 앱을 며칠 쓰지 않았을 때만 재현된다면 절전 정책을 의심해 볼 수 있어요.'];
+const ANS={
+ '배터리 관리 설정이 왜 MPL 실행을 막나요?':['삼성 단말은 한동안 쓰지 않은 앱을 절전 상태로 바꿔서 배터리를 아껴요. MPL은 연동 앱이 실행될 때 함께 깨어나야 하는데, 절전 상태가 되면 이 신호를 받지 못해 자동 실행이 안 돼요. 그래서 MPL을 절전 예외 앱으로 등록하면 해결돼요.',['실제 고객 회신 · IBK기업은행','모음집 · 배터리 정책과 자동 실행']],
+ 'MPL과 MSDK는 뭐가 달라요?':['가장 큰 차이는 설치 방식이에요.\n\nMPL은 사용자가 V3 Mobile Plus 앱을 따로 설치하는 연동형이에요. 고객사 앱과 모바일 웹을 함께 보호하고, 앱 업데이트는 스토어로 받아요.\n\nMSDK는 보안 엔진을 고객사 앱 안에 SDK로 넣는 인앱형이에요. 따로 설치할 앱이 없어 사용자 이탈은 줄지만, 앱 용량이 늘 수 있어요. 검사 시점과 범위도 고객사가 직접 구현하고, SDK가 바뀌면 앱을 다시 빌드해서 배포해야 해요.\n\n악성코드 검사 엔진은 두 제품이 같아요.',['기술 Q&A 01-1 · MPL과 MSDK의 차이','기술 Q&A 01-2 · MSDK를 고르는 이유']],
+ '엔진 업데이트 전에 거래하면 검사가 멈추나요?':['멈추지 않아요. 이미 설치된 엔진으로 먼저 검사하고, 업데이트가 끝나면 최신 엔진으로 다시 검사해요. 업데이트에 실패해도 기존 엔진으로 검사를 계속해요.\n\n다만 재검사가 정확히 언제 일어나는지, 업데이트 실패 때 실제로 어떻게 동작하는지는 문서에 \'확인 필요\'로 표시돼 있어요. 고객사에 안내할 때는 이 부분을 단정하지 마세요.',['기술 Q&A 03-1 · 엔진 업데이트 전 거래'],'일부 확인 필요'],
+ '위협 앱 remoteControl과 단말위협 remote는 같은 건가요?':['서로 다른 지표예요.\n\n위협 앱 정보의 remoteControl은 원격제어 앱이 "설치"되어 있는지를 알려줘요. 단말위협 정보(Reason)의 remote는 원격제어 기능이 실제로 "동작"하고 있는지를 알려줘요.\n\n그래서 고객사가 FDS 룰을 만들 때는 설치 여부와 실행 여부를 나눠서 쓰는 게 좋아요.',['기술 Q&A 05-3 · 위협 앱과 Reason 정보','기술 Q&A 02-5 · FDS와 MPL의 관계']],
+ 'Reason의 phishing도 lastUsedTime을 알 수 있나요?':['이 질문은 확정 답을 드릴 수 없어요.\n\n같은 문서 안에 "phishing의 lastUsedTime으로 마지막 사용 시간을 확인할 수 있다"는 설명과 "malware, spam, phishing은 lastUsedTime을 탐지하지 않는다"는 설명이 함께 있어요.\n\n담당자 확인 요청 목록에 올려 둘게요. 확인되기 전에는 고객사에 안내하지 마세요.',['기술 Q&A 05-5 · Reason 실행 여부'],'근거 문서끼리 충돌 · 확인 전 답변 금지']
+};
+ANS['ASTx 설치 후 브라우저에서 안내창이 안 떠요']=['ASTx 문서에서는 이 증상의 근거를 찾지 못했어요. MPL 문서의 답을 섞어서 추측하지 않을게요.\n\nASTx 담당자 확인 요청 목록에 올려 둘게요. 급하면 아래 "담당자에게 묻기"로 바로 물어볼 수 있어요.',null,'근거 없음 · ASTx 담당 확인 요청'];
+const NOANS=['이 질문은 근거 문서에서 답을 찾지 못했어요. 추측해서 답하지 않을게요.\n\n담당자 확인 요청 목록에 올려 둘게요. 급하면 아래 "담당자에게 묻기"로 바로 물어볼 수 있어요.',null,'근거 없음 · 확인 요청 목록에 올림'];
+let lastQ='';
+const QZ={
+ basic:{name:'제품 기본 지식',rate:85,qs:[
+  {k:'sa',q:'MPL의 인증과 엔진 업데이트는 자동으로 시작되지 않아요. 고객사 앱이 무엇을 호출해야 시작될까요?',re:/api/i,ans:'제공된 API',ex:'고객사 앱이 MPL을 호출하면, MPL이 안랩 CDN과 통신해 인증과 엔진 업데이트를 하고 결과를 고객사 앱에 전달해요. 앱만 켠다고 MPL이 혼자 실행되지는 않아요.',src:'03-2'},
+  {k:'mc',q:'엔진 업데이트가 끝나기 전에 거래가 시작되면 어떻게 되나요?',o:['업데이트가 끝날 때까지 검사를 기다린다','설치된 기존 엔진으로 먼저 검사한다','이번 거래는 검사를 건너뛴다'],a:1,ex:'기존 엔진으로 먼저 검사하고, 업데이트가 끝나면 최신 엔진으로 다시 검사해요. 재검사 시점은 문서에 확인 필요로 표시돼 있어요.',src:'03-1'},
+  {k:'mc',q:'MPL에서 루팅 탐지를 쓰려면 어떻게 하나요?',o:['MSDK로 바꿔야 한다','MPL 설치본에 있는 Mobile Root Checker 모듈을 켠다','루팅 탐지 앱을 따로 설치한다'],a:1,ex:'MPL 설치본에 Mobile Root Checker 모듈이 들어 있어서 기능을 켜면 쓸 수 있어요. 계약 조건도 함께 확인해요.',src:'04-3'},
+  {k:'sa',q:'통합 검사에서 AV와 RC를 함께 쓰려면 setIntegrationOption에 어떤 값을 넣을까요?',re:/^\s*3\s*$/,ans:'3',ex:'AV는 1, RC는 2라서 1 + 2 = 3이에요. TA(4)와 DI(8)까지 모두 쓰면 15예요.',src:'연동 가이드'},
+  {k:'mc',q:'Initialize Time은 어떻게 쓰는 게 맞나요?',o:['공장 초기화 시점과 똑같이 본다','초기화 시점을 짐작하는 보조 지표로 쓴다','단말 고유 식별값으로 쓴다'],a:1,ex:'삭제되지 않는 시스템 앱의 첫 설치 시간으로 계산해서, 구형 Android 등에서는 실제 초기화 시점과 다를 수 있어요.',src:'06-4'},
+  {k:'mc',q:'같은 단말에서 일반 영역과 보안 폴더의 Device ID는?',o:['항상 같다','서로 다르다','보안 폴더에서는 만들어지지 않는다'],a:1,ex:'Device ID(Android ID)는 앱과 사용자 프로파일에 따라 정해져서, 일반 영역과 보안 영역의 값이 달라요.',src:'06-2'}]},
+ cmp:{name:'제품 비교 분석',rate:70,qs:[
+  {k:'mc',q:'MPL과 MSDK에서 같은 것은?',o:['별도 앱 설치가 필요하다','악성코드 검사 엔진','모바일 웹을 보호한다'],a:1,ex:'두 제품은 악성코드 검사 엔진이 같아요. 별도 앱 설치와 모바일 웹 보호는 MPL의 특징이에요.',src:'01-1'},
+  {k:'mc',q:'SDK가 바뀌면 고객사가 앱을 다시 빌드해 배포해야 하는 제품은?',o:['MPL','MSDK','둘 다'],a:1,ex:'MSDK는 고객사 앱 안에 SDK로 들어가서, SDK가 바뀌면 앱을 다시 빌드해 배포해야 해요. MPL 앱은 스토어로 업데이트돼요.',src:'01-1'},
+  {k:'mc',q:'Android MPL에는 있고 iOS MPL에는 없는 기능은?',o:['다른 앱을 대상으로 한 악성코드(AV) 검사','탈옥 탐지','디버거·VM 검사'],a:0,ex:'iOS는 다른 앱을 조회할 일반적인 권한이 없어서 타 앱 대상 AV 검사를 제공하지 않아요. 탈옥, 디버거, VM 검사는 iOS용에 있어요.',src:'04-1'},
+  {k:'es',pts:[[/설치/,'별도 앱 설치가 필요 없다는 점'],[/이탈|편의|편하/,'설치 단계의 사용자 이탈이 줄어든다는 점'],[/용량/,'앱 용량이 늘 수 있다는 점'],[/구현|개발|직접/,'검사 시점과 범위를 고객사가 직접 구현해야 한다는 점'],[/빌드|배포/,'SDK가 바뀌면 앱을 다시 빌드해 배포해야 한다는 점']],q:'MPL 대신 MSDK를 고르는 고객사는 무엇을 얻고, 무엇을 감수할까요?',ex:'얻는 것은 사용자가 V3 Mobile Plus를 따로 설치하지 않아도 된다는 점이에요. 설치 단계에서 생기는 이탈이 줄어요. 감수하는 것은 앱 용량이 늘 수 있고, 검사 시점과 범위를 직접 구현해야 하며, SDK가 바뀌면 앱을 다시 빌드해 배포해야 한다는 점이에요.',src:'01-1, 01-2'}]},
+ bg:{name:'제품 배경지식',rate:55,qs:[
+  {k:'mc',q:'키보드 보안을 쓰는데도 금융권이 원격제어를 따로 차단하는 이유는?',o:['원격제어 앱은 모두 악성코드라서','키보드 보안은 입력값만 보호해서, 화면 노출과 원격 조작은 막지 못하니까','원격제어 중에는 엔진 업데이트가 안 돼서'],a:1,ex:'원격제어 중에는 공격자가 화면의 인증번호와 OTP를 보고, 로그인된 앱에서 직접 거래를 실행할 수 있어요. 화면을 조작하는 사람이 본인인지도 확인하기 어려워요.',src:'02-4'},
+  {k:'sa',q:'FDS를 우리말로 하면?',re:/이상\s*금융\s*거래\s*탐지/,ans:'이상금융거래탐지시스템',ex:'Fraud Detection System이에요. Funding Detect System이 아니에요.',src:'02-5'},
+  {k:'mc',q:'FDS에서 의심 거래를 막을지 판단하는 주체는?',o:['안랩','금융사','통신사'],a:1,ex:'FDS는 금융사가 운영하고 판단해요. 안랩은 단말 위협 정보와 식별 정보 같은 판단 자료를 제공해요.',src:'02-5'},
+  {k:'mc',q:'VPN 같은 우회 기술로 실제와 다르게 나올 수 있는 값은?',o:['IP 기반 국가·지역','MCC 기반 국가·지역','전화번호'],a:0,ex:'IP는 VPN으로 바뀔 수 있어요. 전화번호와 MCC는 통신사와 기지국 정보라 일반 환경에서 변조 가능성이 낮아요. 안랩은 VPN 사용 여부도 따로 탐지해요.',src:'06-5'}]},
+ term:{name:'사내 용어',rate:90,qs:[
+  {k:'sa',q:'통합 검사 옵션의 약어 RC는 무엇의 줄임말일까요?',re:/root\s*check|루트\s*체크/i,ans:'RootCheck(루트체크)',ex:'AV(AntiVirus), RC(RootCheck), TA(ThreatApp), DI(DeviceInfo)를 조합해 통합 검사 옵션을 정해요.',src:'연동 가이드'},
+  {k:'mc',q:'통합 검사 옵션의 TA는 무엇을 검사하나요?',o:['위협 앱(ThreatApp) 설치 여부','단말 정보(DeviceInfo)','악성코드(AntiVirus)'],a:0,ex:'TA는 원격제어, 피싱, 위변조 같은 위협 유형 앱이 설치됐는지 봐요. 옵션 값은 4예요.',src:'연동 가이드, 05-3'},
+  {k:'mc',q:'MPL이 인증과 엔진 업데이트를 위해 통신하는 안랩 쪽 서버를 문서에서는 무엇이라고 부르나요?',o:['CDN','FDS','PhiML'],a:0,ex:'고객사 앱이 MPL을 호출하면 MPL이 안랩 CDN과 통신해 인증과 엔진 업데이트를 해요. PhiML은 문자와 URL을 판정하는 머신러닝 서버예요.',src:'03-2, 03-6'},
+  {k:'sa',q:'고객사 앱 안에 보안 엔진을 SDK로 넣는 인앱형 제품 이름은?',re:/msdk|mobile\s*engine\s*suite/i,ans:'MSDK',ex:'Mobile Engine Suite 제품군이라고도 불러요. 별도 앱 설치가 필요 없는 대신, 검사 시점과 범위를 고객사가 SDK 함수로 구현해요.',src:'01-1, 01-3'}]}
+};
+const TODAY=[
+ ['bg',{k:'mc',q:'원격제어 앱이 설치만 된 것과 실제로 실행 중인 것을 금융사가 나눠 보는 이유는?',o:['실제 실행 여부가 더 직접적인 위험 신호라서','둘은 같은 정보라서 나눌 필요가 없다','실행 정보는 iOS에서만 나와서'],a:0,ex:'위협 앱 remoteControl은 설치 여부, 단말위협 remote는 실제 동작 여부예요. 금융사는 둘을 나눠 FDS 룰을 만들어요.',src:'05-3'}],
+ ['bg',{k:'mc',q:'같은 단말에서 IP 기반 국가와 MCC 기반 국가가 다르게 나왔어요. 먼저 의심할 것은?',o:['VPN 같은 우회 사용','통신사 오류','단말 공장 초기화'],a:0,ex:'IP 기반 위치는 VPN으로 바뀔 수 있고, MCC는 통신사와 기지국 정보라 변조 가능성이 낮아요. 안랩은 VPN 사용 여부도 따로 제공해요.',src:'06-5'}],
+ ['cmp',{k:'mc',q:'고객사가 사용자의 설치 이탈을 가장 걱정한다면 어떤 제품을 먼저 소개할까요?',o:['MPL','MSDK'],a:1,ex:'MSDK는 별도 앱 설치가 필요 없어 설치 단계의 이탈이 줄어요. 대신 고객사가 검사 시점과 범위를 직접 구현하고, SDK가 바뀌면 앱을 다시 배포해야 해요.',src:'01-2'}]];
+const SP=[
+ {q:'MPL을 연동하면 우리 앱 실행이 느려지지 않나요?',heard:'검사는 뒤에서 돌아가고요, 엔진 업데이트가 끝날 때까지 기다리지는 않습니다. 음… 기존 엔진으로 먼저 검사합니다.',good:['업데이트를 기다리지 않고 기존 엔진으로 먼저 검사한다는 핵심을 말했어요'],bad:['업데이트가 끝나면 최신 엔진으로 다시 검사한다는 점이 빠졌어요','중간에 "음…"으로 한 번 멈췄어요. 첫 문장을 결론으로 시작해 보세요'],model:'엔진 업데이트를 기다리지 않고, 이미 설치된 엔진으로 먼저 검사합니다. 업데이트가 끝나면 최신 엔진으로 다시 검사하기 때문에, 업데이트 때문에 검사가 멈추지는 않습니다.',src:'03-1'},
+ {q:'MPL 서버와 통신이 끊기면 그냥 통과되나요?',heard:'통신이 끊기면 결과를 못 받아서 그냥 통과됩니다.',good:['통신이 끊기면 결과를 받지 못한다는 점을 짚었어요'],bad:['"통과된다"고 단정했어요. 결과를 못 받으면 timeout으로 처리되고, 막을지 진행할지는 고객사 정책이라고 말해야 해요'],model:'검사 중에 통신이 끊기면 결과를 받지 못해 timeout으로 처리됩니다. 이때 거래를 막을지 진행할지는 고객사 정책으로 정하실 수 있습니다.',src:'03-5'},
+ {q:'보안 모듈만 따로 살 수 있나요?',heard:'보안 모듈만 따로는 어렵고요, V3 Mobile Plus랑 같이 쓰셔야 합니다.',good:['따로 구매할 수 없다는 결론을 먼저 말했어요'],bad:['Mobile Engine Suite 제품군과 함께 도입할 수도 있다는 점이 빠졌어요'],model:'보안 모듈은 AV 기능에 붙는 부가 기능이라 따로 구매할 수 없습니다. V3 Mobile Plus 제품군이나 Mobile Engine Suite 제품군 중 하나와 함께 도입하시면 됩니다.',src:'01-3'}
+];
+const QL=[];
+const KL={mc:'객관식',sa:'단답식',es:'서술식'};
+function quiz(list){return list.map(([c,q],n)=>{let i=QL.indexOf(q);if(i<0){i=QL.push(q)-1}
+ const body=q.k==='mc'?`<div class="opt">${q.o.map((t,j)=>`<button data-qi="${i}" data-o="${j}">${t}</button>`).join('')}</div>`
+  :q.k==='sa'?`<div class="row"><input id="qin${i}" aria-label="${n+1}번 답" autocomplete="off"><button data-qs="${i}">확인</button></div>`
+  :`<textarea id="qin${i}" rows="3" aria-label="${n+1}번 답" placeholder="생각한 답을 적어 보세요"></textarea><div class="acts"><button data-qe="${i}">답 쓰고 해설 보기</button></div>`;
+ return `<div class="card qz"><p class="qn"><span class="lv lo">${QZ[c].name}</span>${n+1}번 · ${KL[q.k]}</p><p class="qq">${q.q}</p>${body}<div class="fb" id="qfb${i}"></div></div>`}).join('')}
+const cat=(k,desc)=>({f:4,grp:'퀴즈',name:QZ[k].name,desc,
+ log:['지난주 틀린 문제 확인','오늘 풀 문제 고르기','틀린 문제는 형태를 바꿔 다시 넣기'],
+ body:quiz(QZ[k].qs.map(q=>[k,q]))});
+let hint=0,bt=0;
+
+const S=[
+{f:1,name:'아침 브리핑',desc:'출근하면 AI가 오늘 할 일, 밤사이 메일, 교육 일정을 한 화면에 정리해 둡니다.',
+ log:['캘린더에서 오늘 일정 확인','밤사이 받은 메일 6건 읽고 요약','어제 남은 일 이어 붙이기','마감과 중요도로 순서 정하기','학습 추천 불러오기'],
+ body:`<div class="card ai"><h4>오늘의 브리핑</h4><p class="ty" data-t="좋은 아침이에요. 오늘은 답해야 할 고객사 문의가 4건 있고, 그중 IBK기업은행 건은 사용자 문의가 늘고 있어 먼저 보는 게 좋아요. 신한은행 앱 종료 건은 같은 조건의 재현 환경을 미리 만들어 뒀어요. 이번 주에 감지된 제품·외부 변화 5건의 영향 점검도 정리해 둘게요."></p></div>
+ <div class="card"><h4>오늘 할 일</h4>${tbl(['할 일','마감','중요도',''],[
+  ['IBK기업은행 MPL 자동 실행 문의 회신','오늘 오전','<span class="lv hi">높음</span>','<button data-go="1">답변 초안 보기</button>'],
+  ['제품·외부 변화 5건 영향 점검 확인','오늘','<span class="lv md">중간</span>','<button data-go="3">점검 결과 보기</button>'],
+  ['신한은행 릴리스 빌드 앱 종료 문의 확인','오늘','<span class="lv hi">높음</span>','<button data-go="15">재현 환경 보기</button>'],
+  ['제주은행 ASTx 안내창 문의 회신','오늘','<span class="lv md">중간</span>','<button data-go="2">챗봇에 물어보기</button>'],
+  ['신한은행 배포 일정 회신','내일','<span class="lv lo">낮음</span>','<button data-go="1" data-pick="3">답변 초안 보기</button>'],
+  ['어제 이어서: 연동 코드 연습 (루트체크 주기 검사)','오늘','<span class="lv lo">낮음</span>','<button data-go="6">실습 열기</button>']])}</div>
+ <div class="g2">
+ <div class="card"><h4>밤사이 메일 6건 요약</h4><ul><li><b>IBK기업은행</b> 연동 앱 실행 시 MPL 자동 실행 안 됨 · 답장 필요</li><li><b>신한은행</b> 새 버전 배포 일정 문의 · 답장 필요</li><li><b>개발팀</b> MPL 새 버전 릴리즈 노트 공유 · 참고</li><li><b>팀 공지</b> 금요일 주간 회의 자료 제출 · 참고</li><li><b>제주은행</b> ASTx 설치 후 일부 브라우저에서 안내창이 안 뜸 · 답장 필요</li><li><b>신한은행</b> 난독화한 릴리스 빌드에서만 앱 종료 · 답장 필요</li></ul></div>
+ <div class="card"><h4>교육과 학습</h4><ul><li>오전 MPL 연동 구조 교육</li><li>오후 고객 질문 말하기 연습</li><li>추천: 정답률이 낮은 '제품 배경지식'과 '제품 비교 분석' 문제 3개</li></ul><div class="acts"><button data-go="7">오늘의 퀴즈로</button></div></div></div>`},
+{f:3,name:'문의 답변 초안',desc:'들어온 문의를 위험도 순으로 모아 두고, 고르면 AI가 비슷한 사례와 근거로 답변 초안을 준비합니다. 초안은 시작점일 뿐이라 문단을 빼고 더하고 고친 뒤 담당자가 보냅니다.',
+ log:['새 문의 메일 4건 읽기','고객사·제품·단말·OS 정보 뽑기','영향 범위와 급한 정도로 위험도 매기기','모음집에서 비슷한 사례 찾기','사내 문서와 지난 메일에서 관련 내용 연결','메일만으로는 알 수 없는 것 정리','답변 초안과 받는 사람 정하기'],
+ body:`<div class="card"><h4>받은 문의 · 위험도 순</h4><div class="tw"><table id="inqt"></table></div></div><div id="inqd"></div>`},
+{f:2,name:'챗봇에게 묻기',desc:'궁금한 것을 물으면 해결 방법 모음집과 매뉴얼에서 근거를 찾아 답해요. 문서끼리 설명이 다르면 답을 확정하지 않고 알려줘요.',
+ log:['질문에서 제품 알아내기: MPL','질문 이해하기','모음집과 매뉴얼에서 근거 찾기','신입 눈높이로 설명 정리'],
+ pre:`<div id="chatSlot"></div>`,
+ body:`<div class="card" id="unq"><h4>답을 확정하지 못한 질문</h4><p class="meta">문서에 없거나 문서끼리 설명이 다른 질문이에요. 담당자가 확인하면 해결 방법 모음집에 반영하고, 그 뒤부터 챗봇이 답해요.</p>${tbl(['질문','이유','확인할 곳',''],[
+  ['Reason의 phishing도 lastUsedTime을 제공하나요?','<span class="lv hi">문서 충돌</span>','엔진팀','<button data-note="1">확인 요청</button>'],
+  ['iOS MPL의 원격제어 탐지는 어디까지 되나요?','<span class="lv hi">문서 충돌</span>','제품 담당자','<button data-note="1">확인 요청</button>'],
+  ['엔진 업데이트 후 재검사는 정확히 언제 하나요?','<span class="lv md">확인 필요</span>','개발팀','<button data-note="1">확인 요청</button>'],
+  ['ESID는 지금 쓸 수 있나요? DRM L1/L3에 따라 바뀌나요?','<span class="lv md">확인 필요</span>','API 규격서 최신판','<button data-note="1">확인 요청</button>'],
+  ['URL은 어떤 기준으로 악성 판정하나요?','<span class="lv lo">문서에 없음</span>','Safe Message 담당','<button data-note="1">확인 요청</button>'],
+  ['위협 앱 설치와 실제 피싱 사고는 얼마나 관련 있나요?','<span class="lv md">확인 필요</span>','엔진팀','<button data-note="1">확인 요청</button>'],
+  ['TSES 엔진 업데이트 주기를 고객사가 바꿀 수 있나요?','<span class="lv lo">문서에 없음</span>','TSES 담당','<button data-note="1">확인 요청</button>']])}</div>`},
+{f:5,name:'제품·외부 변화 점검',desc:'제품 버전, OS, 제조사, 앱 마켓, 법·제도 변화와 고객사 앱 리뷰를 모아 현재 기능에 어떤 영향이 있는지 테스트하고, 고객사 안내까지 준비합니다.',
+ log:['제품 릴리즈 노트·OS·제조사·앱 마켓·법령 변경 소식 수집','현재 기능 목록과 맞춰 영향 판단','가지고 있는 고객사 연동 코드에서 사용할 수 없는 API 찾기','릴리즈 노트로 테스트 항목 만들기','Android 새 베타로 자동 테스트','실패 로그 분석','연동 방식별 영향 고객사 찾기','안내 메일과 개발팀 이슈 초안 작성','고객사 앱 공개 리뷰에서 보안 모듈 관련 언급 찾기'],
+ pre:`<div class="card"><h4>이번 주 감지된 변화 5건</h4>${tbl(['분류','무엇이 바뀌나','걸리는 현재 기능','영향'],CHG.map(c=>[`<b>${c[0]}</b>`,c[1],c[2],`<span class="lv ${c[3]}">${c[4]}</span>`]))}</div>`,
+ body:`<div class="card"><h4>변경 일정</h4><div class="tl"><div><b>이번 주</b><span>MPL 16 배포 · setIntroType 사용 불가</span><span class="lv md">코드 점검</span></div><div><b>다음 주</b><span>Android 새 버전 베타 공개</span><span class="lv hi">테스트</span></div><div><b>이달 말</b><span>One UI 업데이트 배포</span><span class="lv md">안내 문서</span></div><div><b>다음 달</b><span>Play 권한 신고서 새 양식 적용</span><span class="lv md">문서</span></div><div><b>내년 상반기</b><span>금융 보안 지침 개정 시행</span><span class="lv lo">검토</span></div></div>
+ <h4 style="margin-top:20px">테스트 준비 목록</h4><ul class="chk"><li>테스트 단말 3대 (Galaxy 2대, Pixel 1대)</li><li>Android 새 베타 설치 이미지</li><li>기본 시나리오 1종 + 고객사 연동 앱 2종</li><li>릴리즈 노트로 만든 테스트 항목 4개</li></ul></div>
+ <div class="card"><h4>릴리즈 노트로 만든 테스트 항목</h4>${tbl(['항목','조건','기대 결과'],[['MPL 검사 서비스 시작','연동 앱 첫 실행 직후','검사 서비스가 시작됨'],['알림 권한 거부 시','알림 권한 끈 상태','검사는 진행, 결과는 앱 화면에 표시'],['절전 상태에서 복귀','3일 미사용 후 실행','MPL 자동 실행'],['엔진 업데이트','Wi-Fi·모바일 데이터 각각','최신 엔진으로 업데이트']])}</div>
+ <div class="card"><h4>영향 높음 · Android 새 버전 자세히 보기</h4>
+ <dl class="dl"><dt>무엇이 바뀌나</dt><dd>화면에 보이는 앱이 없는 상태(백그라운드)에서는 포그라운드 서비스를 시작할 수 있는 조건이 더 줄어듭니다.</dd>
+ <dt>걸리는 기능</dt><dd>'연동 앱 실행 시 MPL 자동 실행'. 일부 고객사 앱은 앱이 켜지는 순간, 첫 화면이 뜨기도 전에 MPL을 호출해요. 이때는 아직 화면에 보이는 앱이 없어서, MPL 검사 서비스 시작이 백그라운드 시작으로 판정될 수 있습니다.</dd>
+ <dt>예상 증상</dt><dd>연동 앱 화면은 정상으로 뜨지만 MPL 검사는 시작되지 않아, 금융 거래 전 보안 점검이 빠집니다.</dd></dl></div>
+ <div class="card"><h4>자동 테스트 결과</h4>${tbl(['시나리오 단계','결과'],[['연동 앱 실행','<span class="p">통과</span>'],['MPL 검사 서비스 시작','<span class="f">실패</span>'],['엔진 업데이트','<span class="s">건너뜀</span>'],['백그라운드 검사','<span class="s">건너뜀</span>'],['연동 앱 종료 시 MPL 종료','<span class="p">통과</span>']])}<p class="meta">테스트 단말 3대 모두 같은 결과</p></div>
+ <div class="card"><h4>실패 로그</h4><pre>E/AndroidRuntime: <b>ForegroundServiceStartNotAllowedException</b>
+  startForegroundService() not allowed
+  due to mAllowStartForeground false
+  service: com.example.mpl/.ScanService</pre></div>
+ <div class="card ai"><h4>원인 판단</h4><p class="ty" data-t="실패 로그가 이번 변경 내용과 정확히 맞습니다. 연동 앱이 화면에 완전히 뜨기 전에 MPL 검사 서비스를 시작하면서 백그라운드 시작으로 판정된 것으로 보입니다. 연동 앱이 화면에 보인 뒤 시작하도록 호출 순서를 바꾸는 방법을 개발팀에 확인 요청하는 것을 제안합니다."></p>
+ <dl class="dl" style="margin-top:10px"><dt>영향 범위</dt><dd>구축 기록상 앱이 켜지는 순간 MPL을 호출하는 고객사 3곳(IBK기업은행, 신한은행, 제주은행) · 첫 화면이 뜬 뒤 호출하는 고객사는 영향 없음</dd><dt>확인 필요</dt><dd>구축 기록은 연동 당시 기준이라, 지금 코드도 같은지 고객사 확인이 필요해요.</dd><dt>임시 조치</dt><dd>연동 앱 첫 화면이 뜬 뒤 MPL을 호출하도록 고객사 코드 순서 조정 안내</dd></dl></div>
+ <div class="card"><h4>제품 버전 · 고객사 연동 코드 점검</h4><p>MPL 16 릴리즈 노트를 보고, 우리가 가진 고객사 연동 코드(구축 때 받은 코드, 문의 메일에 첨부된 코드)에서 더는 쓸 수 없는 호출을 찾았어요. 고객사의 최신 코드는 볼 수 없어서, 코드를 받은 시점도 함께 적었어요.</p>
+<pre>V3MobilePlusCtl ctl = V3MobilePlusCtl.getInstance(appContext);
+<span class="x">ctl.setIntroType(V3MobilePlusCtl.INTRO_TYPE_DEFAULT);</span><span class="c">  // MPL 11부터 사용 불가</span>
+OptionsElement.Builder builder = new OptionsElement.Builder(appContext);
+builder.setHideMalwarePopup(true);
+...
+ctl.setOptionsElements(builder.build());</pre><p class="meta" style="margin-top:6px">신한은행 연동 코드 일부 · 지난달 문의 메일에 첨부</p>
+${tbl(['고객사','MPL','setIntroType 호출','어디서 본 코드인가','할 일'],[['IBK기업은행','16','<span class="p">없음</span>','작년 구축 때 받은 코드','최신 코드 확인 요청'],['신한은행','16','<span class="f">있음</span>','지난달 문의 메일 첨부','호출 삭제 안내'],['제주은행','16','<span class="s">알 수 없음</span>','받은 코드 없음','고객사 직접 확인 요청']])}
+<div class="ai" style="border-radius:8px;padding:12px 14px;margin-top:12px"><p style="margin:0">신한은행이 지난달 보낸 코드에 setIntroType() 호출이 남아 있어요. 이 설정은 MPL 11부터 쓸 수 없어서 현재 16 버전에서는 인트로 화면이 기대대로 나오지 않을 수 있어요. 아래 고객사 안내에 이 내용을 넣었고, 연동 가이드의 인트로 설정 설명도 함께 정리하는 걸 제안해요.</p></div></div>
+ <div class="g3"><div class="card"><h4>제조사 · 중간</h4><p>One UI 업데이트로, 오래 쓰지 않은 앱이 전보다 빨리 절전 상태로 바뀌어요. 그러면 'MPL이 자동으로 안 켜진다'는 문의가 늘 수 있어요.</p><p class="meta">할 일: 고객 안내 문서에 절전 예외 앱 등록 방법 추가</p></div>
+ <div class="card"><h4>앱 마켓 · 중간</h4><p>앱 목록 조회 권한 신고서가 바뀌어 다음 심사 때 새 양식이 필요해요.</p><p class="meta">할 일: 고객사용 신고서 작성 예시 갱신</p></div>
+ <div class="card"><h4>법·제도 · 낮음</h4><p>단말 식별 정보 최소화 권고로 로그 수집 항목 검토가 필요해요.</p><p class="meta">할 일: 로그 항목 목록을 법무팀과 확인</p></div></div>
+ <div class="card"><h4>고객사 안내</h4><p class="meta">받는 사람: MPL을 쓰는 고객사 담당자 전체 (12곳)</p><div class="draft" id="d2">[안내] MPL 16 배포와 Android 새 버전 관련 안내드립니다.&#10;&#10;1. setIntroType()은 MPL 11부터 사용할 수 없습니다. 연동 코드에 남아 있다면 삭제해 주세요.&#10;2. Android 새 버전에서는 앱이 켜지는 순간 MPL을 호출하면 검사가 시작되지 않을 수 있습니다. 첫 화면이 표시된 뒤 호출하도록 확인 부탁드립니다.&#10;&#10;자세한 내용은 연동 가이드 4.2를 참고해 주세요.</div>${acts('d2','고객사 안내 승인')}<div class="acts"><button id="issue">개발팀 이슈 등록</button></div></div>
+ <div class="card"><h4>MPL 16 배포 후 지켜보기 · 문의 유형별 이번 주</h4><div id="watch"></div><p class="meta">'MPL 자동 실행 안 됨'이 평소보다 크게 늘어 개발팀과 QA팀에 문의 목록을 붙여 공유할 대상이에요.</p><div class="acts"><button id="share">개발팀·QA팀에 공유</button></div></div>
+ <div class="card"><h4>고객사 앱 리뷰 레이더 · 최근 24시간</h4><p class="meta">고객사 앱의 공개 리뷰에서 보안, 백신, 루팅 경고, 무한 로딩 같은 보안 모듈 관련 언급만 골라 봐요.</p>
+ <div class="hbar top"><span>IBK기업은행 앱</span><i><b style="width:100%"></b></i><span>14건 <span class="meta">(평소 1)</span></span></div>
+ <div class="hbar"><span>신한은행 앱</span><i><b style="width:29%"></b></i><span>4건 <span class="meta">(평소 2)</span></span></div>
+ <div class="hbar"><span>제주은행 앱</span><i><b style="width:7%"></b></i><span>1건 <span class="meta">(평소 1)</span></span></div>
+ <div class="card ai" style="margin-top:12px"><h4>급증 감지</h4><p>IBK기업은행 앱 리뷰에 "앱 켤 때 보안 검사가 계속 돈다"는 글이 최근 3시간 동안 14건 올라왔어요. 리뷰에 적힌 단말은 대부분 Galaxy예요. 오늘 들어온 IBK기업은행 문의(연동 앱 실행 시 MPL 자동 실행 안 됨)와 같은 원인일 수 있어요.</p><p class="meta">리뷰 문장에 보안 검사가 언급된 글만 셌어요. 원인이 보안 모듈인지는 아직 추정이라, 재현으로 확인이 필요해요.</p>
+ <div class="acts"><button class="pri" data-toast="리뷰 급증 내용과 현재 확인 상황을 IBK기업은행 담당자에게 먼저 알렸어요.">고객사에 먼저 알리기</button><button data-toast="재현 조건을 정리해 재현 환경 준비를 요청했어요.">재현 요청</button></div></div></div>`},
+{f:5,name:'문서 자동 갱신',desc:'바뀐 내용을 다루는 문서를 AI가 찾아 수정안을 만들고, 담당자가 승인하면 반영하고 관련자에게 알립니다. 고객사나 제품 담당자가 바뀌어도 함께 고칩니다.',
+ log:['릴리즈 노트와 점검 결과에서 바뀐 부분 찾기','관련 문서 5개 찾기','문서별 수정안 작성','문서끼리 충돌하는 설명 찾기','관련자 알림 초안 작성','담당자 변경 메일 감지: 신한은행'],
+ body:`<div class="g2"><div class="card"><h4>바뀐 부분</h4><ul><li>MPL 호출 시점: 연동 앱 첫 화면 표시 이후로 권장</li><li>지원 OS: Android 새 버전 추가</li><li>설정 항목: 알림 권한 거부 시 결과 표시 방식</li><li>연동 코드: setIntroType()은 MPL 11부터 사용 불가</li></ul></div>
+ <div class="card"><h4>영향 받는 문서</h4>${tbl(['문서','고칠 문장','상태'],[['연동 가이드 4.2','2','<span class="lv hi">수정안</span>'],['모음집 · 배터리 정책 사례','1','<span class="lv md">수정안</span>'],['고객 안내 · MPL이 실행되지 않을 때','1','<span class="lv md">수정안</span>'],['연동 가이드 · 인트로 화면 설정','1','<span class="lv md">수정안</span>'],['Play 권한 신고서 예시','3','<span class="lv lo">검토 대기</span>']])}</div></div>
+ <div class="card"><h4>연동 가이드 4.2 · 수정안</h4><div class="diff">
+ <p class="del">연동 앱 실행 시 MPL을 호출하면 MPL이 자동으로 실행됩니다.</p>
+ <p class="add">연동 앱의 첫 화면이 표시된 뒤 MPL을 호출해야 합니다. Android 새 버전에서는 화면이 뜨기 전에 호출하면 MPL 검사 서비스가 시작되지 않을 수 있습니다.</p>
+ <p class="del">지원 OS: Android 7 ~ 14</p><p class="add">지원 OS: Android 7 ~ 새 버전(베타 검증 중)</p></div>${acts('d3','승인하고 반영')}</div>
+ <div class="g2"><div class="card ai"><h4>충돌 발견</h4><p>고객 안내 문서는 지원 OS를 'Android 8 이상'으로, 연동 가이드는 'Android 7 이상'으로 적고 있어요. 어느 쪽이 맞는지 담당자 확인이 필요해요.</p><div class="acts"><button id="ask">담당자에게 확인 요청</button></div></div>
+ <div class="card"><h4>관련자 알림 미리보기</h4><div class="draft">[문서 변경] 연동 가이드 4.2가 바뀌었어요.&#10;· MPL 호출 시점을 첫 화면 표시 이후로 권장&#10;· 지원 OS에 Android 새 버전 추가&#10;· setIntroType()은 MPL 11부터 사용 불가&#10;&#10;받는 사람: 연동 가이드 담당자, MPL 기술지원 담당자, 연동 개발 담당자</div></div></div>
+ <div class="card"><h4>담당자 변경 반영</h4><p>신한은행에서 "앱개발팀 MPL 담당자가 바뀌었다"는 메일이 왔어요. 이전 담당자가 들어 있는 곳을 모두 찾았어요.</p><dl class="dl" style="margin:10px 0"><dt>이전 담당자</dt><dd>신한은행 앱개발팀 A 대리</dd><dt>새 담당자</dt><dd>신한은행 앱개발팀 B 과장</dd></dl>${tbl(['고칠 곳','바뀌는 내용'],[['고객사 연락처 목록','담당자 이름, 메일, 전화번호'],['고객사 연동 현황 문서','신한은행 담당자 칸'],['메일 참조 추천','신한은행 문의 때 새 담당자를 받는 사람으로 추천'],['다음 달 정기 점검 일정','회의 초대 대상']])}<p class="meta" style="margin-top:8px">승인하면 바로 반영하고, 신한은행을 맡은 기술지원 담당자와 영업 담당에게 알려요.</p>${acts('d5','승인하고 반영')}</div>`},
+{f:4,grp:'실전 연습',name:'고객 대응 연습',desc:'모음집의 실제 사례를 고객사 환경과 비슷하게 꾸며 두고, AI가 고객 역할을 맡아 신입이 직접 원인을 찾게 합니다.',
+ log:['모음집에서 연습 사례 고르기: 연동 오류 단계','고객사 환경과 같은 테스트 단말 준비','고객 정보 가리고 문의 메일 만들기','힌트 3단계 준비'],
+ body:`<div class="card"><div class="lvl"><span>1. 설치·업데이트</span><span class="on">2. 연동 오류</span><span>3. 복합 장애</span></div>
+ <h4>재현 환경</h4><dl class="dl"><dt>단말</dt><dd>Galaxy 테스트 단말 2번</dd><dt>OS</dt><dd>Android 14</dd><dt>연동 앱</dt><dd>제주은행 앱 v3.2</dd><dt>MPL</dt><dd>현재 배포 버전</dd></dl><p class="meta" style="margin-top:8px">실제 해결 사례를 바탕으로 만든 연습 환경이에요.</p></div>
+ <div class="card"><h4>고객 역할 AI와 대화</h4><div class="chat" id="pchat"><div class="bub you">안녕하세요, 제주은행입니다. 앱을 며칠 안 쓰다가 열면 보안 프로그램이 안 켜진다는 사용자 문의가 있어요. 매번 그런 건 아니고 가끔 그래요.</div></div>
+ <p class="fbh" style="margin-top:12px">고객에게 물어볼 질문을 골라 보세요</p><div class="sug" id="pq">${PQ.map((x,i)=>`<button data-pq="${i}">${x.q}</button>`).join('')}</div>
+ <div class="acts"><button id="hint">힌트 보기</button></div><div id="hints"></div></div>
+ <div class="card"><h4>원인과 조치 제출</h4><textarea id="ans" rows="3" aria-label="원인과 조치" placeholder="찾은 원인과 고객에게 안내할 조치를 적어 보세요"></textarea><div class="acts"><button class="pri" id="sub">제출</button></div><div id="eval"></div></div>`},
+{f:4,grp:'실전 연습',name:'연동 코드 연습',desc:'가이드 예제 코드에서 중요한 부분을 빈칸으로 비워 두고 직접 채워 보게 합니다. 빈칸은 연습할수록 늘어납니다.',
+ log:['연동 가이드 예제 코드 불러오기','오늘 연습할 부분 고르기: 루트체크 주기 검사','빈칸과 힌트 만들기'],
+ body:`<div class="card"><h4>연동 코드 빈칸 채우기 · 통합 검사 옵션</h4><p class="meta">가이드 예제를 줄인 코드예요. 빈칸은 연습할수록 늘어나고, 마지막에는 처음부터 직접 써 봐요.</p>
+<pre>V3MobilePlusCtl ctl = V3MobilePlusCtl.getInstance(appContext);
+
+<span class="c">// 통합 검사 옵션은 RmCtlV3MobilePlus() 호출 전에 설정해야 적용돼요</span>
+OptionsElement.Builder builder = new OptionsElement.Builder(appContext);
+builder.setHideMalwarePopup(true);   <span class="c">// 탐지 팝업은 은행 앱이 직접 띄움</span>
+builder.setRootCheckScope(33);       <span class="c">// 1(루팅) + 32(원격 앱)</span>
+builder.<input id="b1" class="wide" aria-label="빈칸: 메서드 이름" autocomplete="off" spellcheck="false">(5);  <span class="c">// 루트체크 주기 검사: 5초마다 루팅·원격 앱을 다시 검사</span>
+builder.setIntegrationOption(3);     <span class="c">// 1(AV) + 2(RC)</span>
+ctl.setOptionsElements(builder.build());</pre>
+<p class="meta" style="margin-top:10px">생각해 볼 점: 통합 검사의 루트체크(RC)는 검사를 시작할 때 한 번만 돌아요. 앱을 쓰는 중에 루팅되거나 원격 앱이 실행되면 어떻게 잡을까요?</p>
+<div class="acts"><button id="bchk">확인</button></div><div class="fb" id="bfb"></div></div>`},
+{f:4,grp:'퀴즈',name:'오늘의 퀴즈',desc:'매일 아침 정답률이 낮은 제품 배경지식과 제품 비교 분석 위주로 3문제를 풀고, 결과는 다음 주 학습 계획에 반영합니다.',
+ log:['지난주 퀴즈 결과 불러오기','약한 영역 찾기: 제품 배경지식, 제품 비교 분석','기술 Q&A 29개 항목에서 오늘의 문제 3개 고르기','다음 주 학습 계획 조정'],
+ body:`${quiz(TODAY)}
+ <div class="g2"><div class="card"><h4>영역별 정답률</h4><div id="bars"></div></div>
+ <div class="card ai"><h4>다음 주 학습 계획</h4><ul><li>제품 배경지식 문제 비율 30% → 50%</li><li>자주 틀린 '위협 앱 설치 vs 실제 실행' 구분 문제를 형태를 바꿔 다시 출제</li><li>헷갈린 용어 복습: FDS는 이상금융거래탐지시스템(Fraud Detection System)</li><li>실전 연습: 연동 오류 단계 2개 더</li><li>사내 용어는 정답률이 높아 비율 줄이기</li></ul></div></div>`},
+cat('basic','MPL의 동작 방식과 연동 기본을 확인해요.'),cat('cmp','MPL과 MSDK, Android와 iOS의 차이를 확인해요.'),cat('bg','금융 보안과 사고 유형처럼 제품 뒤에 있는 배경을 확인해요.'),cat('term','연동 코드와 문서에 자주 나오는 약어와 용어를 확인해요.'),
+{f:4,grp:'퀴즈',name:'말하기 연습',desc:'고객사 담당자가 할 법한 질문을 듣고 소리 내어 답해 봐요. AI가 녹음을 듣고 잘한 점과 보완할 점, 모범 답변을 알려줘요.',
+ log:['자주 받는 고객사 질문 고르기','질문 음성 준비'],
+ body:SP.map((x,i)=>`<div class="card qz"><p class="qn"><span class="lv lo">고객사 질문</span>${i+1}번</p><p class="qq">"${x.q}"</p><div class="acts"><button data-say="${i}">질문 듣기</button><button class="pri" data-rec="${i}">녹음 시작</button></div><div class="fb" id="spfb${i}"></div></div>`).join('')},
+{f:6,name:'주간 반복 업무 리포트',desc:'한 주의 메일, 티켓, 업무 기록을 훑어 반복되는 작업을 찾고, 자동화하면 줄일 수 있는 시간과 방법을 제안합니다.',
+ log:['이번 주 메일 312건 · 티켓 48건 · 업무 기록 25건 읽기','비슷한 요청 묶기: 12개 묶음','묶음별 횟수와 1건 처리 시간 계산','자동화 난이도 판단','시간 × 난이도로 우선순위 매기기'],
+ body:`<div class="kpi"><div><span class="meta">분석한 기록</span><strong>385건</strong></div><div><span class="meta">반복 작업 묶음</span><strong>12개</strong></div><div><span class="meta">상위 6개 반복 시간</span><strong id="tot"></strong></div><div><span class="meta">자동화 시 줄일 시간</span><strong class="acc">주 135분</strong></div></div>
+ <div class="card"><h4>반복 작업 순위 · 주간 소요 시간</h4><div id="rep"></div><div id="rept" style="margin-top:10px"></div></div>
+ <div class="card"><h4>1위 묶음 자세히 · 로그 요청 메일</h4>
+ <p class="meta">이렇게 비슷한 메일을 이번 주 14번 보냈어요.</p>
+ <div class="src" style="margin-bottom:12px"><span>"단말 로그를 보내 주실 수 있을까요? 방법은..."</span><span>"재현 시 로그 수집 부탁드립니다. 아래 순서로..."</span><span>"Galaxy 단말 기준 로그 받는 방법 안내드립니다"</span></div>
+ <div class="g2"><div><p><b>지금</b> · 1건 약 5분</p><ol class="flow"><li>문의에서 단말·OS 확인<span class="meta">1분</span></li><li>매뉴얼에서 로그 수집 방법 찾기<span class="meta">2분</span></li><li>메일 작성<span class="meta">1.5분</span></li><li>발송하고 기록<span class="meta">0.5분</span></li></ol></div>
+ <div><p><b>자동화 후</b> · 1건 약 1분</p><ol class="flow new"><li>AI가 단말·OS 뽑기<span class="meta">자동</span></li><li>맞는 수집 방법을 붙여 초안 작성<span class="meta">자동</span></li><li>담당자 확인 후 승인<span class="meta">1분</span></li></ol></div></div></div>
+ <div class="card ai"><h4>자동화 후보</h4><div id="cand"></div><p class="meta" style="margin-top:8px">채택한 후보는 비서의 새 기능이 되고, 다음 주부터 실제로 줄어든 시간을 기록해요.</p></div>`},
+{f:5,name:'연동 전 궁합 점검',desc:'고객사가 보내 준 SDK 목록만으로 과거 충돌 사례와 대조해 문제가 생길 곳을 미리 알려 줍니다. 받지 못한 정보는 현장 구축 때 확인할 목록으로 만들어 둡니다.',
+ log:['연동 사전 질문지 읽기: SDK 11개와 버전','모음집의 과거 충돌 사례 48건과 대조','받지 못한 정보 정리: 빌드 설정 파일, 앱 소스','MPL 연동 규칙에서 현장 확인 항목 뽑기','점검 결과와 현장 체크리스트 작성'],
+ pre:`<div class="card mail"><p class="meta">연동 사전 질문지 · 제주은행 앱개발팀 · 신규 앱 v4.0</p><h4>새 앱에 MPL을 연동하기 전에 점검 부탁드립니다</h4><p>함께 들어가는 SDK 목록과 버전을 질문지에 적어 보냅니다. 빌드 설정 파일과 소스는 내부 보안 정책상 외부로 보내기 어렵습니다.</p></div>`,
+ body:`<div class="kpi"><div><span class="meta">점검한 SDK</span><strong>11개</strong></div><div><span class="meta">충돌 주의</span><strong style="color:var(--warn)">2개</strong></div><div><span class="meta">문제 없음</span><strong>9개</strong></div><div><span class="meta">현장에서 확인</span><strong style="color:var(--hot)">3건</strong></div></div>
+ <div class="card"><h4>SDK 목록으로 본 충돌 가능성</h4>${tbl(['위험','SDK','무엇이 문제인가','근거'],[
+  ['<span class="lv md">주의</span>','A사 루팅 탐지 SDK 3.2','MPL 루트체크와 검사가 겹쳐서 루팅 경고 팝업이 두 번 뜰 수 있어요.','과거 사례 3건'],
+  ['<span class="lv md">주의</span>','B사 원격 상담 SDK 5.0','상담 중 화면 공유가 MPL 원격 앱 검사에 걸릴 수 있어요.','과거 사례 2건']])}
+ <p class="meta" style="margin-top:8px">문제 없음: 가상 키패드, 본인인증, 푸시 알림, 앱 분석, 생체 인증, 인증서, 위변조 방지, 간편결제, 지도 SDK</p></div>
+ <div class="card"><h4>파일을 받지 못해 현장에서 확인할 것</h4><p class="meta">과거 장애의 대부분은 SDK가 아니라 빌드 설정에서 나왔어요. 이 부분은 질문지만으로는 알 수 없어서, 구축하러 갈 때 확인할 목록으로 만들었어요.</p>
+ ${tbl(['확인할 것','왜','과거 사례'],[
+  ['proguard-rules.pro에 MPL keep 규칙이 있는지','없으면 난독화할 때 연동 코드가 지워져 앱이 종료돼요.','9건'],
+  ['AndroidManifest.xml에 V3 Mobile Plus 앱 선언(queries)이 있는지','Android 11부터는 선언이 없으면 설치되어 있어도 "설치 안 됨"으로 판단해요.','6건'],
+  ['앱에서 MPL을 호출하는 시점','앱이 켜지는 순간 호출하면 Android 새 버전에서 검사가 시작되지 않을 수 있어요.','4건']])}
+ <div class="acts"><button data-toast="현장 체크리스트를 제주은행 구축 일정에 붙였어요.">구축 일정에 체크리스트 붙이기</button></div></div>
+ <div class="card ai"><h4>주의 2개 처리 제안</h4><ul><li>루팅 경고가 두 번 뜨지 않게, 사용자에게는 한 SDK의 결과만 보여주도록 고객사 정책을 정해요.</li><li>원격 상담 SDK는 루트체크 옵션의 원격 앱 예외(예: 1056 = 원격 앱 검사 + TeamViewerHost 예외)처럼 예외 처리가 가능한지 확인해요.</li></ul></div>
+ <div class="card"><h4>고객사에 보낼 점검 결과</h4><div class="draft" id="d6">[연동 전 점검 결과] 제주은행 신규 앱 v4.0&#10;&#10;보내 주신 SDK 11개 중 2개는 MPL과 함께 쓸 때 설정 확인이 필요하고, 9개는 문제가 없습니다.&#10;1. 루팅 탐지 SDK와 경고 팝업이 겹치지 않게 표시 정책을 정해 주세요.&#10;2. 원격 상담 SDK의 예외 처리 여부를 함께 확인 부탁드립니다.&#10;&#10;빌드 설정(난독화 규칙, 앱 선언)과 MPL 호출 시점은 받은 자료로 확인할 수 없어, 구축 당일 함께 점검하겠습니다. 미리 확인하실 수 있도록 점검 목록을 첨부합니다.</div>${acts('d6','확인하고 보내기')}</div>`},
+{f:3,name:'재현 환경 자동 준비',desc:'문의에서 단말, OS, 빌드 조건을 뽑아 AI가 같은 조건의 재현 환경을 먼저 만들어 둡니다. 담당자는 추측 대신 바로 재현과 디버깅부터 시작합니다.',
+ log:['문의 메일에서 재현 조건 뽑기','지난 구축 기록과 문의 내용으로 빌드 설정 추정하기','추정한 설정으로 샘플 앱 빌드: 디버그, 릴리스(난독화)','Android 15 에뮬레이터와 테스트 단말 준비','두 빌드로 자동 재현, 로그 수집','모음집에서 비슷한 사례 찾기'],
+ pre:`<div class="card mail"><p class="meta">받은 메일 · 신한은행 앱개발팀</p><h4>난독화한 릴리스 빌드에서만 앱이 종료됩니다</h4><p>Android 15 단말에서 난독화(ProGuard)를 적용한 릴리스 빌드를 배포한 뒤부터, 앱을 켜면 보안 프로그램 연동 단계에서 앱이 종료됩니다. 디버그 빌드에서는 문제가 없습니다.</p></div>`,
+ body:`<div class="g2"><div class="card"><h4>AI가 뽑은 재현 조건</h4><dl class="dl"><dt>단말·OS</dt><dd>Android 15 · 모델은 메일에 없어 Galaxy S24로 먼저 재현</dd><dt>빌드</dt><dd>릴리스 빌드, 난독화 적용</dd><dt>MPL</dt><dd>16</dd><dt>증상</dt><dd>앱 시작 직후 MPL 연동 단계에서 종료</dd><dt>단서</dt><dd>디버그 빌드는 정상</dd><dt>모르는 것</dt><dd>실제 난독화 규칙, 함께 들어간 다른 SDK</dd></dl></div>
+ <div class="card"><h4>준비된 재현 환경</h4>${tbl(['환경','상태'],[['샘플 앱 (추정한 빌드 설정)','<span class="p">준비 완료</span>'],['Android 15 에뮬레이터','<span class="p">준비 완료</span>'],['테스트 단말 Galaxy S24','<span class="p">설치 완료</span>'],['비교용 디버그 빌드','<span class="p">준비 완료</span>']])}<p class="meta" style="margin-top:8px">고객사 코드와 빌드 파일은 없어서, 2년 전 구축 기록과 메일 내용으로 설정을 추정해 만들었어요. 실제 설정과 다를 수 있어요.</p><div class="acts"><button data-toast="에뮬레이터 화면을 열었어요. 릴리스 빌드가 설치되어 있어요.">에뮬레이터 열기</button></div></div></div>
+ <div class="card"><h4>자동 재현 결과</h4>${tbl(['빌드','결과'],[['디버그 빌드','<span class="p">정상 (3회 중 3회)</span>'],['릴리스 빌드 (난독화)','<span class="f">앱 종료 (3회 중 3회)</span>']])}
+<pre>E/AndroidRuntime: FATAL EXCEPTION: main
+  <b>java.lang.ClassNotFoundException</b>: com.example.mpl.ScanCallback
+  at com.example.bank.SecurityInit.start</pre></div>
+ <div class="card ai"><h4>원인 추정</h4><p class="ty" data-t="디버그 빌드는 정상이고 난독화한 빌드에서만 종료되며, 로그에 MPL 연동 클래스를 찾지 못했다고 나와요. 난독화할 때 MPL 연동 코드가 지워진 것으로 보여요. 추정한 설정으로 재현한 결과라, 고객사에 proguard-rules.pro의 MPL keep 규칙을 확인해 달라고 요청하는 걸 제안해요."></p>
+ <div class="src"><span>모음집 · 난독화 후 MPL 호출 실패 9건</span><span>연동 가이드 · 난독화 설정</span></div>
+ <p class="meta" style="margin-top:8px">고객사가 파일을 보내 주기 어렵다면 원격 지원으로 함께 확인해요.</p>
+ <div class="acts"><button class="pri" data-toast="keep 규칙을 넣은 빌드로 다시 재현했어요. 3회 모두 정상이에요.">수정 빌드로 다시 재현</button><button data-go="1" data-pick="1">답변 초안 보기</button><button data-go="14">다른 고객사 설정도 미리 점검</button></div></div>`}
+];
+
+const IQ=[
+ {co:'IBK기업은행',pr:'MPL',t:'연동 앱을 실행해도 MPL이 자동으로 실행되지 않습니다',time:'오늘 08:12',risk:'hi',rl:'높음',why:'사용자 문의가 이번 주 30건 넘고 계속 늘어요. 같은 날 앱 리뷰도 급증했어요.',
+  mail:'Galaxy 단말(Android 14)에서 저희 앱을 실행해도 보안 프로그램이 함께 실행되지 않는다는 사용자 문의가 이번 주에만 30건 넘게 들어왔습니다. 확인 부탁드립니다.',
+  info:[['제품','MPL 16 (우리 배포 기록 기준)'],['단말·OS','Galaxy · Android 14'],['증상','자동 실행 안 됨']],
+  cases:[['배터리 관리 정책으로 MPL 절전 전환','92%','12건'],['비공식 경로로 설치된 구버전','61%','4건'],['앱 데이터 손상','48%','3건']],
+  unk:['고객사 앱이 MPL을 언제 호출하는지: 고객사 소스는 볼 수 없어요. 작년 구축 기록에는 "앱 시작 직후 호출"로 적혀 있어요.','사용자 단말의 실제 배터리 설정: 사용자 단말이라 직접 볼 수 없어요.'],
+  p:['안녕하세요, 안랩 기술지원팀입니다.','말씀하신 증상은 단말의 배터리 관리 정책 때문에 MPL이 절전 상태로 전환되어 생기는 경우가 가장 많습니다.','사용자께 단말 설정의 배터리 관리 메뉴에서 MPL을 절전 예외 앱으로 등록하도록 안내 부탁드립니다. 메뉴 이름은 단말과 OS 버전에 따라 다를 수 있습니다.'],
+  sg:[['고객사에 물어볼 것','원인을 빨리 좁히기 위해 아래 두 가지를 알려 주시면 감사하겠습니다. 1) 증상이 생긴 단말 모델과 OS 버전 2~3건 2) 앱에서 MPL을 호출하는 시점(앱 시작 직후, 첫 화면 이후 등)'],['임시 조치','문의가 계속 늘고 있다면, 앱 공지나 고객센터 안내에 절전 예외 등록 방법을 먼저 올려 두시는 것을 권해 드립니다.'],['로그 요청','같은 증상이 계속되면 MPL 로그를 보내 주시면 바로 확인하겠습니다. 로그 수집 방법은 첨부한 안내 문서를 참고해 주세요.']],
+  src:['모음집 · 배터리 정책과 자동 실행','사내 문서 · 연동 가이드 4.2','지난 메일 · 신한은행 회신'],
+  to:[['받는 사람','IBK기업은행 앱개발팀 담당자','문의를 보낸 사람'],['참조 추가','MPL 기술지원 선임','IBK기업은행 담당 선임'],['참조 추가','IBK기업은행 영업 담당','사용자 문의가 늘고 있어 영업에도 공유 필요'],['<span class="lv hi">참조에서 뺌</span>','신한은행 앱개발팀 담당자','다른 고객사 사람이 참조에 들어 있었어요']],
+  chk:['고객사 앱이 지금도 앱 시작 직후 MPL을 호출하는지 (구축 기록이 1년 전이에요)','안내한 메뉴 경로가 고객 단말 OS와 맞는지','같은 주에 비슷한 문의가 더 있는지 (이번 주 10건 더 있음)']},
+ {co:'신한은행',pr:'MPL',t:'난독화한 릴리스 빌드에서만 앱이 종료됩니다',time:'오늘 07:40',risk:'hi',rl:'높음',why:'앱이 아예 꺼지는 증상이고, 릴리스 빌드라 배포되면 전체 사용자가 영향을 받아요.',
+  mail:'Android 15 단말에서 난독화(ProGuard)를 적용한 릴리스 빌드를 배포한 뒤부터, 앱을 켜면 보안 프로그램 연동 단계에서 앱이 종료됩니다. 디버그 빌드에서는 문제가 없습니다.',
+  info:[['제품','MPL 16'],['단말·OS','Android 15 (모델은 메일에 없음)'],['증상','난독화 빌드에서만 앱 종료']],
+  cases:[['난독화 후 MPL 연동 클래스 삭제','88%','9건'],['Android 15 권한 변경','40%','2건']],
+  unk:['proguard-rules.pro 실제 내용: 고객사가 보내 주지 않으면 볼 수 없어요. 재현은 지난 구축 기록으로 추정한 설정으로 했어요.','함께 들어간 다른 SDK: 메일에 없어요.'],
+  p:['안녕하세요, 안랩 기술지원팀입니다.','말씀하신 조건과 비슷한 설정으로 재현해 보니, 난독화 과정에서 MPL 연동 클래스가 지워져 앱이 종료되는 것으로 보입니다.','proguard-rules.pro에 MPL 연동 클래스를 지키는 keep 규칙이 들어 있는지 확인 부탁드립니다. 규칙 예시는 연동 가이드의 난독화 설정 항목에 있습니다.'],
+  sg:[['고객사에 물어볼 것','정확한 확인을 위해 proguard-rules.pro 중 MPL 관련 부분과, 종료 시점의 로그를 보내 주실 수 있을까요? 외부 공유가 어려우시면 원격 지원으로 함께 확인하겠습니다.'],['재현 결과 첨부','저희 쪽 재현 결과와 로그를 첨부합니다. 같은 조건에서 keep 규칙을 넣은 빌드는 정상 동작했습니다.']],
+  src:['모음집 · 난독화 후 MPL 호출 실패','연동 가이드 · 난독화 설정','재현 환경 · 자동 재현 결과'],
+  to:[['받는 사람','신한은행 앱개발팀 담당자','문의를 보낸 사람'],['참조 추가','MPL 기술지원 선임','신한은행 담당 선임']],
+  chk:['재현은 추정한 설정으로 했다는 점이 답변에 드러나는지','고객사 파일을 받기 전에 원인을 단정하지 않았는지'],go:15},
+ {co:'제주은행',pr:'ASTx',t:'ASTx 설치 후 일부 브라우저에서 안내창이 안 뜹니다',time:'어제 18:05',risk:'md',rl:'중간',why:'일부 브라우저에서만 생기고, 설치와 보호 기능은 동작한다고 해요.',
+  mail:'ASTx 설치는 정상적으로 끝났는데, 일부 브라우저에서는 안내창이 뜨지 않는다는 고객 문의가 있습니다. 어떤 경우에 그런지 알 수 있을까요?',
+  info:[['제품','ASTx'],['환경','PC · 브라우저 종류와 버전은 메일에 없음'],['증상','안내창 안 뜸']],
+  cases:[],
+  unk:['어떤 브라우저와 버전인지: 메일에 없어요.','고객 PC의 보안 정책(브라우저 확장 차단, 팝업 차단 등): 고객사 내부 정책이라 현장에서만 확인할 수 있어요.','모음집에 비슷한 사례가 없어요. 추측해서 원인을 쓰지 않았어요.'],
+  p:['안녕하세요, 안랩 기술지원팀입니다.','문의 주신 내용 확인했습니다. 정확한 원인 확인을 위해 아래 정보를 부탁드립니다.','1) 안내창이 뜨지 않는 브라우저 이름과 버전 2) 같은 PC의 다른 브라우저에서는 정상인지 3) 팝업 차단이나 확장 프로그램 제한 정책이 있는지'],
+  sg:[['확인 일정 안내','받은 정보로 내부 확인 후 다시 안내드리겠습니다.']],
+  src:['ASTx 사용자 가이드 · 설치 후 안내'],
+  to:[['받는 사람','제주은행 앱개발팀 담당자','문의를 보낸 사람'],['참조 추가','ASTx 담당','모음집에 사례가 없어 제품 담당 확인 필요']],
+  chk:['원인을 아는 것처럼 쓰지 않았는지','ASTx 담당이 원인을 확인하면 모음집에 남기기']},
+ {co:'신한은행',pr:'MPL',t:'MPL 새 버전 배포 일정이 궁금합니다',time:'어제 16:30',risk:'lo',rl:'낮음',why:'일정 문의이고 장애가 아니에요.',
+  mail:'다음 분기 앱 업데이트 계획을 세우고 있습니다. MPL 다음 버전 배포 일정을 알 수 있을까요?',
+  info:[['제품','MPL'],['문의 유형','일정 문의']],
+  cases:[],
+  unk:['신한은행의 내부 배포 일정: 고객사가 정해요.','다음 버전 정식 일정: 사내 배포 일정표에 "확정 전"으로 되어 있어요.'],
+  p:['안녕하세요, 안랩 기술지원팀입니다.','MPL 다음 버전은 현재 일정을 확정하는 중입니다. 확정되면 바로 안내드리겠습니다.'],
+  sg:[['현재 버전 안내','현재 최신 버전은 MPL 16이며, 이번 버전부터 setIntroType()을 사용할 수 없으니 업데이트 계획에 함께 반영 부탁드립니다.']],
+  src:['사내 문서 · 배포 일정표','MPL 16 릴리즈 노트'],
+  to:[['받는 사람','신한은행 앱개발팀 담당자','문의를 보낸 사람']],
+  chk:['확정되지 않은 날짜를 적지 않았는지']}
+];
+let iq=0,iqNext=0;
+function showInq(k){iq=k;
+ $('#inqt').innerHTML='<tr><th>위험도</th><th>고객사 · 제품</th><th>문의</th><th>받은 시간</th></tr>'+IQ.map((q,n)=>`<tr class="pick${n===k?' on':''}" data-iq="${n}" tabindex="0"><td class="n"><span class="lv ${q.risk}">${q.rl}</span></td><td class="n">${q.co} · ${q.pr}</td><td>${q.t}<div class="meta">${q.why}</div></td><td class="n">${q.time}</td></tr>`).join('');
+ const q=IQ[k];
+ $('#inqd').innerHTML=`<div class="res"><div class="card mail" style="margin-top:14px"><p class="meta">받은 메일 · ${q.co} 앱개발팀 · ${q.time}</p><h4>${q.t}</h4><p>${q.mail}</p></div>
+ <div class="g2" style="margin-top:14px"><div class="card"><h4>AI가 뽑은 정보</h4><dl class="dl"><dt>고객사</dt><dd>${q.co}</dd>${q.info.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}<dt>위험도</dt><dd><span class="lv ${q.risk}">${q.rl}</span> ${q.why}</dd></dl></div>
+ <div class="card"><h4>비슷한 해결 사례</h4>${q.cases.length?tbl(['원인','비슷한 정도','해결'],q.cases):'<p class="meta">모음집에 비슷한 사례가 없어요. 그래서 초안은 원인을 쓰지 않고 확인할 정보를 묻는 내용으로 만들었어요.</p>'}</div></div>
+ <div class="card" style="margin-top:14px"><h4>메일만으로는 알 수 없는 것</h4><ul>${q.unk.map(x=>`<li>${x}</li>`).join('')}</ul>${q.go?`<div class="acts"><button data-go="${q.go}">재현 환경 보기</button></div>`:''}</div>
+ <div class="card ai" style="margin-top:14px"><h4>답변 초안</h4><p class="meta">AI가 만든 초안이에요. 문단을 눌러 바로 고치고, 필요 없는 문단은 빼고, 필요한 문단은 더하세요.</p>
+ <div id="d1" class="pbs">${q.p.map(t=>pb(t)).join('')}</div>
+ <div class="addp"><span class="meta">더할 만한 문단</span>${q.sg.map((x,n)=>`<button data-pa="${n}">+ ${x[0]}</button>`).join('')}<button data-padd="1">+ 직접 쓰기</button></div>
+ <div class="src">${q.src.map(x=>`<span>${x}</span>`).join('')}</div>
+ <h4 style="margin-top:16px">받는 사람 확인</h4>${tbl(['구분','누구','이유'],q.to)}
+ <h4 style="margin-top:16px">보내기 전에 확인하세요</h4><ul class="chk">${q.chk.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="acts" data-g="d1"><button class="pri" data-a="ok">확인하고 보내기</button><button data-a="no">반려</button></div></div></div>`;
+ gloss($('#inqd'));
+}
+const pb=t=>`<div class="pb"><div class="pt" contenteditable="true">${t}</div><button class="px" data-px="1" aria-label="문단 빼기">빼기</button></div>`;
+
+const init={
+ 1(){showInq(iqNext);iqNext=0},
+ 3(){const w=[['MPL 자동 실행 안 됨',3,11],['설치 실패',4,5],['로그 수집 방법 문의',6,6],['업데이트 지연',2,2]],m=11;
+  $('#watch').innerHTML=w.map(([n,a,b])=>`<div class="hbar${b>a*2?' top':''}"><span>${n}</span><i><b style="width:${b/m*100}%"></b></i><span>${b}건 <span class="meta">(평소 ${a})</span></span></div>`).join('')},
+ 7(){$('#bars').innerHTML=[['제품 기본 지식',85],['제품 비교 분석',70],['제품 배경지식',55],['사내 용어',90]].map(([n,v])=>`<div class="hbar${v<60?' top':''}"><span>${n}</span><i><b style="width:${v}%"></b></i><span>${v}%</span></div>`).join('')},
+ 13(){const r=REP.map(([n,c,m,d])=>({n,c,m,d,t:c*m})).sort((a,b)=>b.t-a.t),max=r[0].t,tot=r.reduce((a,x)=>a+x.t,0);
+  $('#tot').textContent=`주 ${tot}분`;
+  $('#rep').innerHTML=r.map((x,k)=>`<div class="hbar${k===0?' top':''}"><span>${x.n}</span><i><b style="width:${x.t/max*100}%"></b></i><span>${x.t}분</span></div>`).join('');
+  $('#rept').innerHTML=tbl(['작업','횟수','1건','난이도'],r.map(x=>[x.n,x.c+'건',x.m+'분',`<span class="lv ${x.d==='쉬움'?'lo':'md'}">${x.d}</span>`]));
+  $('#cand').innerHTML=CAND.map(([n,d,s],k)=>`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)"><div style="flex:1 1 240px"><b>${n}</b><div class="meta">${d}</div><div style="font-size:13px;color:var(--ok);font-weight:600">${s}</div></div><div class="acts" style="margin:0"><button class="pri" data-c="${k}">채택</button><button data-h="${k}">보류</button></div></div>`).join('')}
+};
+
+let cur=0,tok=0,recT=null;
+const GL={
+ 'FDS':'이상금융거래탐지시스템(Fraud Detection System)이에요. 금융사가 운영하며 의심스러운 거래를 찾아 막아요. 안랩은 판단에 쓸 단말 정보를 줘요.',
+ 'Reason':'단말위협 정보예요. 원격제어나 루팅 같은 기능이 지금 실제로 동작하는지 알려 줘요.',
+ 'ESID':'공장 초기화 같은 일반 초기화로는 바뀌지 않는 단말 식별값이에요. 규격서에는 아직 개발 중이라 쓸 수 없다고 적혀 있어요.',
+ 'Device ID':'처음 만들어지는 64비트 단말 식별값(Android ID)이에요. 공장 초기화나 사용자 영역(보안 폴더 등)에 따라 달라져요.',
+ 'Initialize Time':'지워지지 않는 시스템 앱의 첫 설치 시간으로 단말 초기화 시점을 짐작한 값이에요. 보조 지표로만 써요.',
+ 'MCC':'통신사 신호에서 얻는 국가 코드예요. VPN으로 바뀌는 IP 위치보다 바꾸기 어려워요.',
+ 'CDN':'MPL이 인증과 엔진 업데이트를 받으려고 통신하는 안랩의 배포 서버예요.',
+ 'MSDK':'보안 엔진을 고객사 앱 안에 SDK로 넣는 인앱형 제품이에요. 사용자가 앱을 따로 설치하지 않아도 돼요.',
+ 'PhiML':'문자와 URL이 피싱인지 판정하는 안랩 서버예요. LLM을 쓴 머신러닝으로 사칭, 결제 유도 같은 패턴을 분석해요.',
+ 'lastUsedTime':'앱을 마지막으로 쓴 시간이에요.',
+ 'remoteControl':'위협 앱 정보 중 하나로, 원격제어 앱이 설치되어 있는지를 뜻해요. 실제 동작 여부는 Reason의 remote로 봐요.',
+ '루팅':'Android 단말에서 관리자 권한을 얻도록 바꾼 상태예요. 보안 기능을 우회할 수 있어 위험 신호로 봐요.',
+ '탈옥':'iOS 단말의 제한을 풀어 관리자 권한을 얻은 상태예요. Android의 루팅과 비슷해요.',
+ '포그라운드 서비스':'알림을 띄운 채 계속 돌아가는 Android 작업이에요. 앱 화면이 없어도 실행돼요.',
+ '백그라운드':'앱이 화면에 보이지 않는 상태예요.',
+ 'timeout':'정해진 시간 안에 응답을 받지 못해 처리를 끝낸 상태예요.',
+ 'OTP':'한 번만 쓸 수 있는 인증번호예요.',
+ 'VPN':'접속 경로를 바꿔 IP 위치를 다르게 보이게 하는 기술이에요.',
+ 'One UI':'삼성 Galaxy 단말의 화면과 설정 체계예요.',
+ 'Mobile Root Checker':'MPL 설치본에 들어 있는 루팅 탐지 모듈이에요. 켜면 루팅 여부를 검사해요.',
+ '샌드박스':'앱마다 자기 영역 밖을 볼 수 없게 막는 구조예요. iOS에서 다른 앱을 검사할 수 없는 이유예요.',
+ 'setIntroType':'MPL 인트로 화면 방식을 정하던 함수예요. MPL 11부터는 쓸 수 없어요.',
+ '해결 방법 모음집':'해결한 문의의 메일, 로그, 조치를 정리해 쌓아 둔 사내 자료예요. 챗봇이 이걸 근거로 답해요.',
+ '모음집':'해결한 문의의 메일, 로그, 조치를 정리해 쌓아 둔 사내 자료(해결 방법 모음집)예요. 챗봇이 이걸 근거로 답해요.',
+ 'AV':'AntiVirus, 악성코드 검사예요. 통합 검사 옵션 값은 1이에요.',
+ 'RC':'RootCheck, 루팅과 원격 앱 같은 단말 상태 검사예요. 통합 검사 옵션 값은 2예요.',
+ 'TA':'ThreatApp, 위협 유형 앱이 설치됐는지 보는 검사예요. 통합 검사 옵션 값은 4예요.',
+ 'DI':'DeviceInfo, 단말 정보 수집이에요. 통합 검사 옵션 값은 8이에요.',
+ 'ProGuard':'앱 코드를 줄이고 이름을 알아보기 어렵게 바꾸는 난독화 도구예요. 규칙이 빠지면 필요한 코드까지 지워질 수 있어요.',
+ 'keep 규칙':'난독화할 때 지우거나 이름을 바꾸면 안 되는 코드를 지정하는 규칙이에요.',
+ '난독화':'앱 코드를 알아보기 어렵게 바꿔 분석을 막는 처리예요.',
+ '에뮬레이터':'PC에서 실제 단말처럼 앱을 돌려 보는 가상 단말이에요.',
+ 'SDK':'다른 앱에 넣어 쓰는 기능 묶음이에요.'};
+const GRE=new RegExp(Object.keys(GL).sort((a,b)=>b.length-a.length).map(k=>{const e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return /^[A-Za-z]/.test(k)?`(?<![A-Za-z])${e}(?![A-Za-z])`:e}).join('|'),'g');
+const GSKIP='th,pre,button,textarea,input,.term,.qq,.lv,.badge,.src,.sug,.chips,h1,h4,script,style,[contenteditable=true]';
+function gloss(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(GSKIP))return NodeFilter.FILTER_REJECT;GRE.lastIndex=0;return GRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  for(const n of ns){const box=n.parentElement.closest('.card,.bub,.log,.desc,.qz')||root,used=new Set([...box.querySelectorAll('.term')].map(e=>e.dataset.k));
+    const t=n.nodeValue,f=document.createDocumentFragment();let last=0,did=false,m;GRE.lastIndex=0;
+    while((m=GRE.exec(t))){if(used.has(m[0]))continue;used.add(m[0]);did=true;f.append(t.slice(last,m.index));const sp=document.createElement('span');sp.className='term';sp.tabIndex=0;sp.dataset.k=m[0];sp.textContent=m[0];f.append(sp);last=m.index+m[0].length}
+    if(did){f.append(t.slice(last));n.replaceWith(f)}}}
+const gt=document.getElementById('gtip');
+function tipOn(t){gt.innerHTML=`<b>${esc(t.dataset.k)}</b>${esc(GL[t.dataset.k]||'')}`;gt.hidden=false;const r=t.getBoundingClientRect(),w=gt.offsetWidth,h=gt.offsetHeight;
+  gt.style.left=Math.min(Math.max(8,r.left),innerWidth-w-8)+'px';gt.style.top=(r.top-h-8<8?r.bottom+8:r.top-h-8)+'px'}
+document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('.term');if(t)tipOn(t)});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('.term'))gt.hidden=true});
+document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('.term');if(t)tipOn(t)});
+document.addEventListener('focusout',()=>gt.hidden=true);
+addEventListener('scroll',()=>gt.hidden=true,true);
+document.addEventListener('click',()=>setTimeout(()=>{gloss(work);gloss($('#cbody'))},60));
+const stepsEl=$('#steps'),work=$('#work'),logl=$('#logl'),fab=$('#fab'),panel=$('#chatp');
+stepsEl.innerHTML=GROUPS.map(([g,list],k)=>`<div class="grp"${k?'':' style="border-top:0;margin-top:0;padding-top:4px"'}>${g}</div>`+list.map(x=>typeof x==='number'?`<button data-s="${x}">${svg(ICO[IC[x]])}${S[x].name}</button>`:`<button class="subh" data-tg="${x.ids[0]}" aria-expanded="false">${svg(ICO[x.ic])}${x.sub}<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="subl" id="sl${x.ids[0]}" hidden>`+x.ids.map(i=>`<button class="sub" data-s="${i}">${S[i].name}</button>`).join('')+'</div>').join('')).join('');
+const navBtns=[...stepsEl.querySelectorAll('button')];
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+async function type(el,t){if(RM){el.textContent=t;return}el.textContent='';for(let i=0;i<t.length;i+=3){el.textContent=t.slice(0,i+3);await wait(14)}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+function openChat(focus=true){panel.hidden=false;fab.setAttribute('aria-expanded','true');fab.setAttribute('aria-label','업무 챗봇 닫기');if(focus)$('#ci').focus()}
+function closeChat(){panel.hidden=true;fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-label','업무 챗봇 열기');fab.focus()}
+fab.onclick=()=>panel.hidden?openChat():closeChat();
+$('#chx').onclick=closeChat;
+
+async function go(i){
+  cur=Math.max(0,Math.min(S.length-1,i));const my=++tok;const s=S[cur];hint=0;bt=0;asked.clear();
+  navBtns.forEach(b=>{const j=+b.dataset.s;if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.classList.toggle('done',j<cur)});
+  const cb=navBtns.find(b=>+b.dataset.s===cur),sl=cb.closest('.subl');if(sl&&sl.hidden){sl.hidden=false;sl.previousElementSibling.setAttribute('aria-expanded','true')}
+  cb.scrollIntoView({block:'nearest',inline:'center'});
+  $('#title').textContent=s.name;$('#desc').textContent=s.desc;gloss($('#desc'));
+  clearInterval(recT);
+  if(panel.classList.contains('dock')){document.body.insertBefore(panel,$('#toast'));panel.classList.remove('dock');panel.hidden=true;fab.hidden=false;fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-label','업무 챗봇 열기')}
+  work.innerHTML=`${s.pre?`<div class="res">${s.pre}</div>`:''}<div class="res" id="res" hidden${s.pre?' style="margin-top:14px"':''}>${s.body}</div>`;
+  if(cur===2){const sl=$('#chatSlot');sl.appendChild(panel);panel.classList.add('dock');panel.hidden=false;fab.hidden=true}
+  if(scrollY>200)scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  const L=s.log,lg=$('#log'),now=$('#lnow'),cnt=$('#lcnt');
+  logl.innerHTML=L.map(l=>`<li>${l}</li>`).join('');lg.classList.remove('done');lg.classList.add('busy');
+  for(const [k,li] of [...logl.children].entries()){if(my!==tok)return;li.className='run';
+    now.textContent=L[k];cnt.textContent=`${k+1}/${L.length}`;now.classList.remove('in');void now.offsetWidth;now.classList.add('in');
+    await wait(Math.min(250,900/L.length));li.className='ok'}
+  if(my!==tok)return;
+  lg.classList.remove('busy');lg.classList.add('done');now.textContent=`${L.length}단계를 모두 마쳤어요`;cnt.textContent='';now.classList.remove('in');void now.offsetWidth;now.classList.add('in');
+  $('#res').hidden=false;if(init[cur])init[cur]();
+  gloss(work);
+  for(const el of work.querySelectorAll('.ty')){if(my!==tok)return;await type(el,el.dataset.t)}
+  if(my===tok)gloss(work);
+}
+
+async function reply(box,q,a,src,warn){
+  box.insertAdjacentHTML('beforeend',`<div class="bub me">${esc(q||'질문')}</div><div class="bub you"></div>`);
+  const el=box.lastElementChild,sc=box.closest('.cbody');if(sc)sc.scrollTop=sc.scrollHeight;
+  await type(el,a);
+  if(warn)el.insertAdjacentHTML('beforeend',`<div style="margin-top:8px"><span class="lv md">${warn}</span></div>`);
+  if(src)el.insertAdjacentHTML('beforeend',`<div class="src">${src.map(x=>`<span>${x}</span>`).join('')}</div>`);
+  gloss(el);
+  if(sc)sc.scrollTop=sc.scrollHeight;
+}
+function ask(q){$('#sug').hidden=true;lastQ=q;const hit=ANS[q],[a,src,warn]=hit||NOANS;reply($('#chat'),q,a,src,warn);
+  if(!hit||!src){const t=$('#unq table');if(t)t.rows[0].insertAdjacentHTML('afterend',`<tr><td>${esc(q)}</td><td class="n"><span class="lv lo">문서에 없음</span></td><td class="n">${/ASTx/i.test(q)?'ASTx 담당':/TSES/i.test(q)?'TSES 담당':'제품 담당자'}</td><td class="n"><span class="badge">방금 추가됨</span></td></tr>`)}}
+
+document.addEventListener('click',e=>{
+  const r=e.target.closest('tr[data-iq]');if(r){showInq(+r.dataset.iq);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tg){const l=$('#sl'+b.dataset.tg),o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',String(o));return}
+  if(b.dataset.s!==undefined){go(+b.dataset.s);return}
+  if(b.dataset.go){iqNext=+(b.dataset.pick||0);go(+b.dataset.go);return}
+  if(b.dataset.px){const p=b.parentElement,off=p.classList.toggle('off');p.firstElementChild.contentEditable=String(!off);b.textContent=off?'되살리기':'빼기';b.setAttribute('aria-label',off?'문단 되살리기':'문단 빼기');return}
+  if(b.dataset.pa){const x=IQ[iq].sg[+b.dataset.pa];$('#d1').insertAdjacentHTML('beforeend',pb(x[1]));b.disabled=true;return}
+  if(b.dataset.padd){$('#d1').insertAdjacentHTML('beforeend',pb(''));const t=$('#d1').lastElementChild.firstElementChild;t.dataset.ph='여기에 직접 써 주세요';t.focus();return}
+  if(b.dataset.toast){toast(b.dataset.toast);b.disabled=true;return}
+  if(b.dataset.open){openChat();return}
+  if(b.dataset.ask){ask(b.dataset.ask);return}
+  if(b.dataset.note){b.outerHTML='<span class="badge">요청함</span>';toast('질문과 근거 문서를 묶어 담당자에게 확인을 요청했어요.');return}
+  if(b.dataset.a){
+    const g=b.parentElement,d=g.dataset.g?document.getElementById(g.dataset.g):null;
+    if(b.dataset.a==='edit'){if(d){d.contentEditable='true';d.focus()}b.textContent='수정 중';return}
+    if(d){d.contentEditable='false';d.querySelectorAll('[contenteditable]').forEach(x=>x.contentEditable='false');d.querySelectorAll('.px').forEach(x=>x.remove());const ap=d.parentElement.querySelector('.addp');if(ap)ap.remove()}
+    g.innerHTML=b.dataset.a==='ok'?'<span class="badge">승인됨 · 김현섭 확인</span>':'<span class="badge no">반려됨</span>';
+    toast(b.dataset.a==='ok'?'승인했어요. 누가 무엇을 확인했는지 기록이 남았어요.':'반려했어요. AI가 다시 작성할게요.');return}
+  if(b.dataset.qi){const q=QL[+b.dataset.qi],ok=+b.dataset.o===q.a;[...b.parentElement.children].forEach(x=>x.classList.remove('r','w'));b.classList.add(ok?'r':'w');
+    $('#qfb'+b.dataset.qi).innerHTML=`<b>${ok?'정답이에요.':'다시 생각해 보세요.'}</b> ${ok?q.ex:''}${ok?` <span class="meta">기술 Q&A ${q.src}</span>`:''}`;return}
+  if(b.dataset.qs){const i=b.dataset.qs,q=QL[+i],ok=q.re.test($('#qin'+i).value);
+    $('#qfb'+i).innerHTML=`<b>${ok?'정답이에요.':`정답은 "${q.ans}"예요.`}</b> ${q.ex} <span class="meta">기술 Q&A ${q.src}</span>`;return}
+  if(b.dataset.qe){const i=b.dataset.qe,q=QL[+i],v=$('#qin'+i).value,P=q.pts||[];
+    const g=P.filter(p=>p[0].test(v)).map(p=>p[1]),m=P.filter(p=>!p[0].test(v)).map(p=>p[1]);
+    $('#qfb'+i).innerHTML=`<p class="fbh">잘한 점</p>${g.length?`<ul>${g.map(x=>`<li>${x}을 짚었어요</li>`).join('')}</ul>`:'<p>아직 핵심 내용이 들어가지 않았어요.</p>'}<p class="fbh">보완할 점</p>${m.length?`<ul>${m.map(x=>`<li>${x}도 넣어 보세요</li>`).join('')}</ul>`:'<p>빠진 내용이 없어요.</p>'}<p class="fbh">모범 답안</p><p>${q.ex}</p><span class="meta">기술 Q&A ${q.src}</span>`;return}
+  if(b.dataset.say){try{const u=new SpeechSynthesisUtterance(SP[+b.dataset.say].q);u.lang='ko-KR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){toast('이 브라우저에서는 음성을 낼 수 없어요.')}return}
+  if(b.dataset.rec){const i=+b.dataset.rec,x=SP[i];
+    if(!b.classList.contains('rec')){clearInterval(recT);document.querySelectorAll('.rec').forEach(r=>{r.classList.remove('rec');r.textContent='녹음 시작'});
+      let t=0;b.classList.add('rec');b.textContent='■ 녹음 끝내기 0:00';recT=setInterval(()=>{t++;b.textContent=`■ 녹음 끝내기 0:${String(t).padStart(2,'0')}`},1000);return}
+    clearInterval(recT);b.classList.remove('rec');b.textContent='다시 녹음';
+    $('#spfb'+i).innerHTML=`<p class="fbh">AI가 알아들은 말</p><p>"${x.heard}"</p><p class="fbh">잘한 점</p><ul>${x.good.map(g=>`<li>${g}</li>`).join('')}</ul><p class="fbh">보완할 점</p><ul>${x.bad.map(g=>`<li>${g}</li>`).join('')}</ul><p class="fbh">모범 답변</p><p>${x.model}</p><span class="meta">기술 Q&A ${x.src}</span>`;return}
+  if(b.id==='stuck'){$('#mentor').innerHTML=`<div class="card ai" style="margin-top:12px"><h4>담당자에게 보낼 질문</h4><dl class="dl"><dt>보던 건</dt><dd>IBK기업은행 MPL 자동 실행 문의</dd><dt>해 본 것</dt><dd>배터리 절전 예외 설정 안내</dd><dt>확인한 문서</dt><dd>모음집 · 배터리 정책 사례, 연동 가이드 4.2</dd><dt>궁금한 것</dt><dd>${lastQ?esc(lastQ):'절전 예외로도 해결되지 않는 단말은 다음으로 어떤 로그를 받아야 하나요?'}</dd></dl>
+    <p class="fbh" style="margin-top:12px">받는 사람</p><div class="chips" id="to"><button class="on" data-to="MPL 기술지원 선임">MPL 기술지원 선임 · 추천</button><button data-to="연동 개발 담당">연동 개발 담당</button><button data-to="엔진팀 담당">엔진팀 담당</button><button data-to="팀장">팀장</button></div>
+    <p class="meta" style="margin-top:6px">질문 내용을 보고 MPL 기술지원 선임을 추천했어요. 여러 명을 고를 수 있어요.</p><div class="acts"><button class="pri" id="tosend">보내기</button><button id="tocancel">취소</button></div></div>`;const sc=$('#cbody');sc.scrollTop=sc.scrollHeight;return}
+  if(b.dataset.to){b.classList.toggle('on');return}
+  if(b.id==='tosend'){const n=[...document.querySelectorAll('#to .on')].map(x=>x.dataset.to);if(!n.length){toast('받는 사람을 한 명 이상 골라 주세요.');return}b.parentElement.innerHTML=`<span class="badge">${n.join(', ')}에게 보냄</span>`;toast(`${n.join(', ')}에게 질문을 보냈어요.`);return}
+  if(b.id==='tocancel'){$('#mentor').innerHTML='';return}
+  if(b.id==='issue'){b.textContent='이슈 등록됨';b.disabled=true;toast('재현 절차, 실패 로그, 영향 범위를 묶어 개발팀 이슈로 등록했어요.');return}
+  if(b.id==='share'){b.textContent='공유됨';b.disabled=true;toast('문의 11건 목록을 붙여 개발팀과 QA팀에 공유했어요.');return}
+  if(b.id==='ask'){b.textContent='확인 요청함';b.disabled=true;toast('문서 담당자에게 지원 OS 확인을 요청했어요.');return}
+  if(b.id==='hint'){if(hint<HINTS.length){$('#hints').insertAdjacentHTML('beforeend',`<p class="fb">${HINTS[hint++]}</p>`)}if(hint>=HINTS.length){b.disabled=true}return}
+  if(b.dataset.pq){const i=+b.dataset.pq;asked.add(i);b.disabled=true;reply($('#pchat'),PQ[i].q,PQ[i].a);return}
+  if(b.id==='sub'){const v=$('#ans').value,g=[],m=[];
+    if(asked.has(0))g.push('단말 모델과 OS 버전을 먼저 확인했어요');else m.push('단말 모델과 OS 버전을 묻지 않았어요. 첫 질문에 넣어 보세요');
+    if(asked.has(1))g.push('며칠 안 썼을 때만 생긴다는 조건을 확인했어요. 원인을 좁히는 핵심 질문이에요');else m.push('며칠 안 썼을 때만 생기는지 확인하지 않았어요');
+    if(asked.has(2))g.push('버전 문제가 아니라는 것을 먼저 확인했어요');
+    if(asked.has(3))m.push('재설치 질문은 원인을 좁히는 데 도움이 적고 고객 수고가 커요. 뒤로 미뤄도 돼요');
+    if(/배터리|절전/.test(v))g.push('원인을 배터리 절전 정책으로 짚었어요');else m.push('원인(배터리 절전 정책)을 적지 않았어요');
+    if(/예외/.test(v))g.push('절전 예외 앱으로 등록하는 조치를 안내했어요');else m.push('고객에게 안내할 조치(MPL을 절전 예외 앱으로 등록)를 적어 보세요');
+    $('#eval').innerHTML=`<div class="card ai" style="margin-top:12px"><h4>채점 결과</h4><p class="fbh">잘한 점</p>${g.length?`<ul>${g.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>아직 잘한 점으로 꼽을 내용이 없어요.</p>'}<p class="fbh">보완할 점</p>${m.length?`<ul>${m.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>빠진 것이 없어요.</p>'}<p class="fbh">정답</p><p>배터리 관리 정책으로 MPL이 절전 상태가 되어 연동 앱의 실행 신호를 받지 못했어요. MPL을 절전 예외 앱으로 등록하도록 안내해요.</p></div>`;return}
+  if(b.id==='bchk'){const ok=/^setrootcheckinterval$/i.test($('#b1').value.trim());bt++;
+    $('#bfb').innerHTML=ok?'<b>정답이에요.</b> setRootCheckInterval(5)를 넣으면 5초마다 루팅과 원격 앱을 다시 검사해요. 통합 검사의 루트체크는 시작할 때 한 번만 돌기 때문에, 이게 없으면 앱을 쓰는 중에 생긴 루팅을 놓쳐요. 다음 연습에서는 setRootCheckScope 값도 빈칸이 돼요.'
+    :bt<2?'<b>다시 생각해 보세요.</b> 루트체크(RootCheck)를 일정 간격(Interval)마다 하도록 정하는 메서드예요. 앞 줄의 setRootCheckScope와 이름 짓는 방식이 같아요.'
+    :'<b>정답은 setRootCheckInterval이에요.</b> 통합 검사의 루트체크는 시작할 때 한 번만 돌아서, 앱을 쓰는 중에 생긴 루팅이나 원격 실행을 놓칠 수 있어요. 그래서 주기 검사를 켜 둬요.';return}
+  if(b.dataset.c){b.parentElement.innerHTML='<span class="badge">채택됨 · 비서 기능으로 추가</span>';toast('채택했어요. 다음 주부터 줄어든 시간을 기록해요.');return}
+  if(b.dataset.h){b.parentElement.innerHTML='<span class="badge no">보류</span>'}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='cf'){const i=$('#ci');ask(i.value.trim()||'배터리 관리 설정이 왜 MPL 실행을 막나요?');i.value=''}
+});
+$('#lmore').onclick=()=>{const b=$('#lmore'),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));logl.hidden=o};
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.iq!==undefined){showInq(+e.target.dataset.iq);return}
+  if(e.target.isContentEditable)return;
+  if(e.key==='Escape'&&!panel.hidden){closeChat();return}
+  const a=document.activeElement;if(/INPUT|TEXTAREA/.test(a.tagName)||a.isContentEditable)return;
+  const ord=[...document.querySelectorAll('#steps [data-s]')].map(x=>+x.dataset.s),p=ord.indexOf(cur);
+  if(e.key==='ArrowRight'&&p<ord.length-1)go(ord[p+1]);if(e.key==='ArrowLeft'&&p>0)go(ord[p-1])});
+go(0);
+}
+</script>
+</body>
+</html>
